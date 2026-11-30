@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Removing Scorebook · Scorebook</title>
+<meta name="description" content="Removing Scorebook: Scorebook, a scouting app for Football Manager 27.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-128.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html"><svg class="mark" aria-hidden="true" viewBox="0 0 16 28" width="16" height="28"><rect x="3" y="9" width="6" height="11" class="mark-tape"/><path d="M6 0v28M6 3h6M6 9h9M6 15h5M6 20h9M6 25h6" class="mark-ink"/></svg><span>Scorebook</span></a>
+<nav aria-label="Site"><ul><li><a href="index.html#download">Download</a></li><li><a href="install.html">Install</a></li><li><a href="user-guide.html">User guide</a></li><li><a href="privacy-and-safety.html">Privacy</a></li><li><a href="removing-scorebook.html" aria-current="page">Removing it</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+</header>
+<main id="content" tabindex="-1">
+<article class="doc">
+<h1 id="removing-scorebook">Removing Scorebook</h1>
+
+<p>Quit Scorebook first. Your career book holds every reading and kept report. If you might want them later, use <strong>Save a copy to a file</strong> on the Readings page, or copy the folder somewhere safe, before you delete it.</p>
+<p>Neither system's removal touches Football Manager, your saves or Steam: Scorebook never wrote to any of them.</p>
+<h2 id="windows">Windows</h2>
+<p>Open <strong>Settings → Apps → Installed apps</strong>, find Scorebook and choose <strong>Uninstall</strong>. The uninstaller offers one choice, a tick box labelled:</p>
+<blockquote><p>Delete settings, logs and cache (keeps Documents\Scorebook)</p></blockquote>
+<p><strong>Without the tick</strong>, the uninstaller removes:</p>
+<ul>
+<li>the app's folder, <code>%LOCALAPPDATA%\Scorebook</code>, and its programs,</li>
+<li>the Start menu shortcut and any desktop shortcut created by the installer,</li>
+<li>the entry in the list of installed apps and the installer’s registry key.</li>
+</ul>
+<p>It keeps your settings, logs, web view cache and career book.</p>
+<p><strong>With the tick</strong>, it also removes:</p>
+<ul>
+<li><code>%APPDATA%\io.github.jtstothard.scorebook\</code> (settings, window position and viewer preferences; any <code>settings.damaged-&lt;seconds&gt;.json</code> copy the app kept when it could not read the settings; and in <code>versions\</code>, the game-versions state file <code>state.json</code>, written the first time the automatic look's switch is set, and <code>versions.json</code> once a version file has been accepted),</li>
+<li><code>%LOCALAPPDATA%\io.github.jtstothard.scorebook\</code> (logs, the web view's cache and data, and the AI's settings, including the saved key, which is stored encrypted there).</li>
+</ul>
+<p><strong>Either way, the uninstaller keeps your career book</strong>, <code>Documents\Scorebook</code> (or wherever you moved it). To remove it, delete that folder yourself.</p>
+<p><strong>An empty <code>%LOCALAPPDATA%\io.github.jtstothard.scorebook</code> folder can be left behind.</strong> If the app was ever launched, the uninstaller may leave this folder empty. In Windows testing of the release candidate (a demonstration launch, then a silent uninstall with no tick), the only thing left was that empty folder. It holds nothing, and you can delete it yourself: open <code>%LOCALAPPDATA%</code> (paste it into File Explorer's address bar) and delete the folder. If the folder is not empty, it holds the logs, the web view's cache and the AI's settings listed above, so delete it only if you want those gone as well. Whether the tick removes an empty one on every machine is not yet proven.</p>
+<p>Both choices were run on an installed copy during acceptance testing. Without the tick, the app and its uninstall entry went and every settings and career-book file stayed byte for byte. With the tick, the two folders above went too, and the four career-book files stayed byte for byte. The release installer also removed its registry key with either choice and in silent mode. Whether an uninstall removes a saved AI key has not yet been tested on an installed Windows copy.</p>
+<p>If you saved exports or career-book copies elsewhere, they stay where you put them.</p>
+<h2 id="macos">macOS</h2>
+<p>There is no uninstaller on a Mac. Dragging the app to the Bin removes only the app. To remove everything, delete each item below. Folders under <code>~/Library</code> are hidden by default: in the Finder choose <strong>Go → Go to Folder…</strong> and paste the path.</p>
+<p><strong>The app</strong></p>
+<ul>
+<li><code>/Applications/Scorebook.app</code> (or wherever you put it). Drag it to the Bin.</li>
+</ul>
+<p><strong>Your career book</strong></p>
+<ul>
+<li><code>~/Documents/Scorebook</code>, or wherever you moved it with <strong>Move the career book</strong>. It holds <code>book.json</code>, <code>journal.jsonl</code>, <code>book.lock</code>, <code>reading-*.gz</code> files and kept-report files, and sometimes empty <code>staged-reading-*.gz</code> files.</li>
+</ul>
+<p><strong>The app's own files</strong> (named after the app identifier)</p>
+<ul>
+<li><code>~/Library/Application Support/io.github.jtstothard.scorebook/</code> (settings, window position, viewer preferences, any <code>settings.damaged-&lt;seconds&gt;.json</code> copy the app kept when it could not read the settings, the single-instance lock file <code>si.lock</code>, the AI's settings, the prepared game copy if it was ever made, and in <code>versions/</code> the game-versions state file <code>state.json</code>, written the first time the automatic look's switch is set, and <code>versions.json</code> once a version file has been accepted)</li>
+<li><code>~/Library/Logs/io.github.jtstothard.scorebook/</code></li>
+<li><code>~/Library/WebKit/io.github.jtstothard.scorebook/</code></li>
+<li><code>~/Library/Caches/io.github.jtstothard.scorebook/</code></li>
+<li><code>~/Library/Preferences/io.github.jtstothard.scorebook.plist</code></li>
+</ul>
+<p><strong>The AI provider's key, only if you saved one</strong></p>
+<ul>
+<li><p>In <strong>Keychain Access</strong>, search your login keychain for <code>io.github.jtstothard.scorebook.question-box</code> and delete each item it finds. Or, in Terminal, run this until it reports that the item could not be found:</p>
+<pre tabindex="0"><code data-lang="sh">security delete-generic-password -s io.github.jtstothard.scorebook.question-box</code></pre></li>
+</ul>
+<p><strong>Temporary files</strong></p>
+<ul>
+<li>On a Mac, <code>si.sock</code> inside the app's settings folder (<code>~/Library/Application Support/io.github.jtstothard.scorebook</code>) exists only while the app runs and is removed when it quits. Beside it is <code>si.lock</code>, an empty file that the app keeps for the first launch to hold while it runs, so that two launches at the same moment cannot both become the first. The app never deletes <code>si.lock</code>, so it stays after you quit, and it is not a folder. It holds no information. Deleting the settings folder removes both with the rest. If the path to that folder is very long (100 characters or more), the app keeps the two files in a folder named <code>si-</code> and a short code inside your temporary folder instead (<code>$TMPDIR</code>); macOS clears it in time, and you can delete it. Earlier builds kept the socket at <code>/tmp/io_github_jtstothard_scorebook_si.sock</code>, which is gone at the next restart. On Windows the single-instance check is a named mutex and leaves nothing.</li>
+<li>A folder named <code>scorebook-loader-…</code> in your temporary folder exists while a game started from Scorebook runs. Scorebook sweeps old ones when it next starts a game, and macOS clears the temporary folder itself.</li>
+<li>Empty folders can remain under <code>$TMPDIR/&lt;identifier&gt;/WebKit/...</code>. macOS clears them itself.</li>
+</ul>
+<p>The same list in one Terminal command, for people who prefer it. It deletes your career book too, so copy that first if you want it:</p>
+<pre tabindex="0"><code data-lang="sh">rm -rf /Applications/Scorebook.app ~/Documents/Scorebook \
+  ~/Library/Application\ Support/io.github.jtstothard.scorebook \
+  ~/Library/Logs/io.github.jtstothard.scorebook \
+  ~/Library/WebKit/io.github.jtstothard.scorebook \
+  ~/Library/Caches/io.github.jtstothard.scorebook \
+  ~/Library/Preferences/io.github.jtstothard.scorebook.plist</code></pre>
+<h3 id="if-the-prepared-copy-was-ever-used">If the prepared copy was ever used</h3>
+<p>The prepared copy is an older way of reading the running game on a Mac. It is off in the packaged app, and you would know if you had used it: the app made a second, re-signed copy of Football Manager. It lives at:</p>
+<ul>
+<li><code>~/Library/Application Support/io.github.jtstothard.scorebook/fm27-capture/prepared/fm.app</code></li>
+</ul>
+<p>To remove it, use <strong>Remove the copy</strong> on the Readings page while Scorebook is still installed, or delete the <code>fm27-capture</code> folder above (removing the whole <code>io.github.jtstothard.scorebook</code> folder removes it too). Your Steam copy of the game was never changed.</p>
+<p>The default way of reading the running game, the read-only library loaded into Steam's own game, installs nothing outside the app. There is nothing extra to remove for it.</p>
+<p>These steps passed on an installed Mac test build, which uses an identifier of its own. Empty temporary WebKit folders remained, and the career-book backup was byte-identical. The same walkthrough with the release build has not yet been done.</p>
+<h3 id="if-you-used-an-earlier-test-build">If you used an earlier test build</h3>
+<p>A build from before the first release kept its files under another identifier, <code>dev.scorebook.placeholder</code>. When you first opened this app it copied your settings from there and left the earlier files in place, so they are still on the disk, and removing Scorebook as above does not touch them. Delete them if you want them gone (the career book is not among them: it is <code>Documents/Scorebook</code> for both).</p>
+<p>On a Mac:</p>
+<pre tabindex="0"><code data-lang="sh">rm -rf ~/Library/Application\ Support/dev.scorebook.placeholder \
+  ~/Library/Logs/dev.scorebook.placeholder \
+  ~/Library/WebKit/dev.scorebook.placeholder \
+  ~/Library/Caches/dev.scorebook.placeholder \
+  ~/Library/Preferences/dev.scorebook.placeholder.plist
+security delete-generic-password -s io.scorebook.question-box</code></pre>
+<p>Run the last line until it says the item could not be found; it removes the earlier AI key if you saved one. On Windows, delete <code>%APPDATA%\dev.scorebook.placeholder\</code> and <code>%LOCALAPPDATA%\dev.scorebook.placeholder\</code> (the earlier AI key is encrypted inside the second).</p>
+</article>
+</main>
+<footer class="site-footer">
+<p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
+<p>Scorebook v0.1.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>This site sets no cookies, runs no scripts and counts no visitors. Its typefaces are Barlow and Charis SIL, under the <a href="font-licences.html">SIL Open Font License</a>.</p>
+</footer>
+</body>
+</html>
