@@ -49,7 +49,7 @@ jobs:
               comments.push(
                 `Scorebook refuses unrecognised FM27 builds until they are checked and added to the signed version list.\n\n` +
                 `Qualified builds right now: ${QUALIFIED_FM27_BUILDS.map((b) => '`' + b + '`').join(', ')} (Steam). ` +
-                `You reported \`${buildMatch[1]}\` — if a new FM27 patch just landed, watch \`#announcements\` in Discord (https://discord.gg/z4sQn9rGYM) for the version-list update.`
+                `You reported \`${buildMatch[1]}\`. if a new FM27 patch just landed, watch \`#announcements\` in Discord (https://discord.gg/z4sQn9rGYM) for the version-list update.`
               );
             }
 
