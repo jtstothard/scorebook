@@ -706,6 +706,77 @@ th.align-center {
   margin: 20px 0 28px;
 }
 
+/* OS-aware filtering & segmented switcher (matches the app's toggle buttons) */
+
+.hero-os-tag {
+  display: none;
+}
+
+html[data-os="mac"] .hero-os-tag[data-for-os="mac"],
+html[data-os="win"] .hero-os-tag[data-for-os="win"] {
+  display: inline;
+}
+
+html[data-os="mac"] [data-for-os="win"],
+html[data-os="win"] [data-for-os="mac"] {
+  display: none;
+}
+
+.os-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 16px 0 20px;
+}
+
+.os-switcher[hidden] {
+  display: none;
+}
+
+.os-switcher-label {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.os-switcher-pills {
+  display: inline-flex;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 3px;
+  background: var(--sheet);
+  overflow: hidden;
+}
+
+.os-switcher-pills button {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--measured);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  min-height: 44px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background-color var(--duration-press) var(--ease-out),
+    color var(--duration-press) var(--ease-out);
+}
+
+.os-switcher-pills button:last-child {
+  border-right: 0;
+}
+
+.os-switcher-pills button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.os-switcher-pills button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .download {
   padding: 20px 22px;
   background: var(--sheet);
@@ -768,6 +839,10 @@ th.align-center {
   .gallery,
   .downloads {
     grid-template-columns: 1fr 1fr;
+  }
+  html[data-os="mac"] .downloads,
+  html[data-os="win"] .downloads {
+    grid-template-columns: minmax(0, 36rem);
   }
 }
 
