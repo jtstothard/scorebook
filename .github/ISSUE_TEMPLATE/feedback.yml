@@ -1,0 +1,24 @@
+name: Scouting feedback or feature idea
+description: Share model feedback, league ladder notes, or a feature suggestion.
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Scouting model / rankings
+        - League ladder
+        - UI / layout
+        - AI features
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you notice in your save, or what would help your scouting workflow?
+    validations:
+      required: true

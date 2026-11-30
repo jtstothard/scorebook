@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Install guide & unsigned first-launch help
+    url: https://getscorebook.app/install.html
+    about: Step-by-step macOS and Windows first-launch screens and SHA-256 checksums.
+  - name: Scorebook Discord
+    url: https://discord.gg/z4sQn9rGYM
+    about: Ask first-launch questions or share scouting feedback in Discord.

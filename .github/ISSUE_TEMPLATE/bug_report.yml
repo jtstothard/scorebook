@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a crash, failed save or live read, or UI bug in Scorebook.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check `#announcements` on Discord (https://discord.gg/z4sQn9rGYM) first if a new FM27 patch just released. Scorebook refuses unrecognised game builds until they are checked.
+
+        **Do not attach `.fm` save files to public issues.** If a save is needed to reproduce a bug, I will ask privately.
+
+  - type: input
+    id: scorebook_version
+    attributes:
+      label: Scorebook version and commit
+      description: Copy from the About box in Scorebook.
+      placeholder: "0.1.0 / abc1234"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple Silicon)
+        - Windows (64-bit)
+    validations:
+      required: true
+
+  - type: input
+    id: os_version
+    attributes:
+      label: OS version
+      placeholder: "macOS 26.3.1 M2 / Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: input
+    id: fm27_build
+    attributes:
+      label: FM27 build and store
+      description: Exact build number shown in FM27 and where you bought it.
+      placeholder: "27.1.1 Steam"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Save file read
+        - Live game read
+        - Install / first launch
+        - Scouting model / rankings
+        - UI / layout
+        - AI features
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: Describe what you did, what you expected, and paste any exact error message or screenshot.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have NOT attached a .fm save file to this public issue.
+          required: true

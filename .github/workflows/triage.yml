@@ -1,0 +1,80 @@
+name: Deterministic issue triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label and check qualified FM27 builds
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const QUALIFIED_FM27_BUILDS = ['27.1.0', '27.1.1'];
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+
+            const parseSection = (heading) => {
+              const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const re = new RegExp(`### ${escaped}\s*\n+([\s\S]*?)(?=\n### |$)`, 'i');
+              const m = body.match(re);
+              if (!m) return '';
+              const val = m[1].trim();
+              return val === '_No response_' ? '' : val;
+            };
+
+            const labels = new Set(['needs-triage']);
+
+            const platform = parseSection('Platform');
+            if (/macos/i.test(platform)) labels.add('macOS');
+            if (/windows/i.test(platform)) labels.add('Windows');
+
+            const area = parseSection('Area');
+            if (/save file read/i.test(area)) labels.add('save-read');
+            if (/live game read/i.test(area)) labels.add('live-read');
+            if (/ui \/ layout/i.test(area)) labels.add('ui');
+            if (/ai features/i.test(area)) labels.add('ai');
+
+            const comments = [];
+
+            const fm27Build = parseSection('FM27 build and store');
+            const buildMatch = fm27Build.match(/\b(27\.\d+\.\d+)\b/);
+            if (buildMatch && !QUALIFIED_FM27_BUILDS.includes(buildMatch[1])) {
+              labels.add('fm27-patch');
+              comments.push(
+                `Scorebook refuses unrecognised FM27 builds until they are checked and added to the signed version list.\n\n` +
+                `Qualified builds right now: ${QUALIFIED_FM27_BUILDS.map((b) => '`' + b + '`').join(', ')} (Steam). ` +
+                `You reported \`${buildMatch[1]}\` — if a new FM27 patch just landed, watch \`#announcements\` in Discord (https://discord.gg/z4sQn9rGYM) for the version-list update.`
+              );
+            }
+
+            const existingLabels = new Set((issue.labels || []).map((l) => l.name));
+            const isBug = existingLabels.has('bug') || /### Scorebook version and commit/i.test(body);
+            const version = parseSection('Scorebook version and commit');
+            if (isBug && (!version || /^(unknown|n\/?a|none|latest|\?|-)$/i.test(version))) {
+              labels.add('needs-info');
+              comments.push(
+                `Could you reply with the exact Scorebook version and commit from the About box (for example \`0.1.0 / abc1234\`)? That makes it much faster to track down.`
+              );
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: [...labels],
+            });
+
+            if (comments.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: comments.join('\n\n---\n\n'),
+              });
+            }
