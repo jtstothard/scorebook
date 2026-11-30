@@ -16,117 +16,114 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="index.html" aria-current="page"><svg class="mark" aria-hidden="true" viewBox="0 0 16 28" width="16" height="28"><rect x="3" y="9" width="6" height="11" class="mark-tape"/><path d="M6 0v28M6 3h6M6 9h9M6 15h5M6 20h9M6 25h6" class="mark-ink"/></svg><span>Scorebook</span></a>
+<div class="site-header-inner">
+<a class="brand" href="index.html" aria-current="page"><svg class="mark" aria-hidden="true" viewBox="0 0 16 28" width="16" height="28"><rect x="3" y="9" width="6" height="11" class="mark-tape"/><path d="M6 0v28" class="mark-ink mark-spine"/><path d="M6 3h6M6 9h9M6 15h5M6 20h9M6 25h6" class="mark-ink mark-rungs"/></svg><span>Scorebook</span></a>
 <nav aria-label="Site"><ul><li><a href="index.html#download">Download</a></li><li><a href="install.html">Install</a></li><li><a href="user-guide.html">User guide</a></li><li><a href="privacy-and-safety.html">Privacy</a></li><li><a href="removing-scorebook.html">Removing it</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="changelog.html">Changelog</a></li></ul></nav>
+<a class="header-support" href="https://ko-fi.com/trshpotato"><svg class="support-icon" aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="M3.5 5.5h9.5v5.25a4.25 4.25 0 0 1-4.25 4.25h-1A4.25 4.25 0 0 1 3.5 10.75V5.5Zm9.5 1.5h1.75a2.25 2.25 0 0 1 0 4.5H13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.25 11.4c-.9-.72-1.75-1.36-1.75-2.15a1.15 1.15 0 0 1 1.75-.98 1.15 1.15 0 0 1 1.75.98c0 .79-.85 1.43-1.75 2.15Z" fill="currentColor"/></svg><span>Support on Ko-fi</span></a>
+</div>
 </header>
 <main id="content" tabindex="-1">
 <section class="intro" aria-labelledby="intro-title">
-  <h1 id="intro-title">Find the players standing out a level below your club. Keep the report.</h1>
-  <p class="lead">Scorebook is a scouting app for Football Manager 27 on Apple Silicon Macs and Windows PCs. Pick a job at your club, see who stands out among the regulars at that position a level below you, and keep the reports you want to come back to. It runs on your computer and needs no account.</p>
+  <h1 id="intro-title">Find players standing out a level below your club.</h1>
+  <p class="lead">Scorebook is a desktop scouting app for Football Manager 27 on Apple Silicon Macs and 64-bit Windows. It compares players on season match statistics alone and freezes shortlisted reports so you can check how they held up a season later.</p>
   <p class="actions">
-    <a class="button" href="#download">Download</a>
-    <a class="button button-quiet" href="user-guide.html">Read the user guide</a>
+    <a class="button" href="#download">Download v0.1.0</a>
+    <a class="button button-quiet" href="user-guide.html">User guide</a>
+    <a class="button button-quiet" href="https://discord.gg/z4sQn9rGYM">Discord</a>
   </p>
   <figure class="shot shot-lead">
     <a href="shots/table-1600.webp"><img src="shots/table-1600.webp" srcset="shots/table-800.webp 800w, shots/table-1600.webp 1600w" sizes="(min-width: 72rem) 68rem, 100vw" width="1600" height="855" alt="The board as a table in Present mode. The sentence above it reads: central midfielders standing out one level below Orchard Town, who play like a progressing midfielder, at any price. Two players are listed, Fen Ashreel and Ulric Ashreel of the Beacon League, each with age, club, minutes, season score, place in their own league, standing and profile fit."></a>
-    <figcaption>A board in Present mode. Every club, league and player in these pictures belongs to a made-up demonstration career, not a real save.</figcaption>
+    <figcaption>A board in Present mode. All clubs, leagues and players shown here come from a demonstration career.</figcaption>
   </figure>
 </section>
 
 <section aria-labelledby="what-title">
-  <h2 id="what-title">What it does</h2>
+  <h2 id="what-title">How it works</h2>
   <div class="points">
     <div class="point">
-      <h3>Reads your career and changes nothing in it</h3>
-      <p>Save in Football Manager and pick the save, with the game closed if you like, or read the game while it runs. Both work on a Mac and on Windows, for versions 27.1.0 and 27.1.1. On any other version the app refuses to read, says which version it found, and leaves your earlier readings as they were.</p>
+      <h3>Reads your save or the live game</h3>
+      <p>Point it at a <code>.fm</code> save with FM27 closed, or read the game while you play. Supports FM27 builds 27.1.0 and 27.1.1 on Mac and Windows, and changes nothing in your save. On an unrecognised build, it stops and tells you instead of guessing.</p>
     </div>
     <div class="point">
-      <h3>Compares each season with the right group, and shows the working</h3>
-      <p>A player's season is set against the other regulars at the same position in the same division: “3rd of 123 centre-backs, from 3,144 minutes”. The report names the group size, the minutes and the statistics that counted, and you can change the weights (each position starts from its own mix; where two positions share a row, a change you save is used for both). Divisions sit on one ladder built from the values the game records. Those it cannot place are listed as not placed, and you can move a division or switch the ladder off. How a player might fare in your league is a range, labelled a what-if, not odds.</p>
+      <h3>Measured against the same position and division</h3>
+      <p>Every position (goalkeepers included) is compared against regulars playing the same position in the same league: "3rd of 123 centre-backs, from 3,144 minutes". Every stat and weight is visible and editable, including FM27's own in-possession roles and an editable division ladder. Cross-league estimates are shown as a what-if range, not odds.</p>
     </div>
     <div class="point">
-      <h3>Keeps the report, then shows what happened since</h3>
-      <p>Shortlist a player and the report is kept exactly as shown, with its in-game date. Read the save again after more matches and the kept report sits beside what has happened since, or beside a plain reason why no fair comparison exists yet.</p>
+      <h3>Kept reports you can judge later</h3>
+      <p>Shortlist a player and Scorebook freezes that report with its in-game date. Read your save again after the next window and what you saw then sits right beside what happened since.</p>
     </div>
     <div class="point">
-      <h3>Never sees the numbers the game hides</h3>
-      <p>It never decodes, stores or shows current ability, potential or attributes, and the project's tests fail if it ever does. There is no account and no tracking. It fetches one small file that lists the game versions it can read, and you can switch that off. The optional AI is off until you switch it on, and by default it shows you which player figures a request would send before it goes.</p>
+      <h3>Match stats only, on your machine</h3>
+      <p>It never decodes, stores or shows current ability, potential or attributes, and automated tests fail if it ever does. No account, no tracking. Optional AI stays off until you switch it on and shows what it would send before each request.</p>
     </div>
-    <div class="point">
-      <h3>Every position of the game, compared on its own</h3>
-      <p>Football Manager 27's ten positions each get their own comparison: goalkeeper, centre-back, full-back, wing-back, defensive midfielder, central midfielder, wide midfielder, attacking midfielder, winger and striker. A player is compared at every position the game lists them at, and goalkeepers are compared only with goalkeepers. The Style control can look for the game's own in-possession roles at a position — a Deep-Lying Playmaker at defensive midfield — beside the ready-made profiles. It is not yet proven that a role style finds players for the role better than the usual style does. </p>
-    </div>
+  </div>
+</section>
+
+<section aria-labelledby="look-title">
+  <h2 id="look-title">Inside the app</h2>
+  <div class="gallery">
+    <figure class="shot">
+      <a href="shots/board-1600.webp"><img src="shots/board-800.webp" srcset="shots/board-800.webp 800w, shots/board-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="The board's sentence: central midfielders standing out one level below Orchard Town, who play like a progressing midfielder, at any price. Under it, how each filter narrowed the list, and a panel explaining how to read the board. The ladder runs down the left edge."></a>
+      <figcaption>The board: one sentence sets the brief, and every filter shows how many players remain.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="shots/report-1600.webp"><img src="shots/report-800.webp" srcset="shots/report-800.webp 800w, shots/report-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="Part of a player's report: how the player plays, the value, wage and contract, an Add to shortlist button, and a chart of the season's statistics per 90 minutes, each with its place among the group. The footer says match statistics only, and that no ability, potential or attributes are read."></a>
+      <figcaption>Player report: per-90 output measured against the player's own division and position.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="shots/compare-1600.webp"><img src="shots/compare-800.webp" srcset="shots/compare-800.webp 800w, shots/compare-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="Compare, titled Two players, side by side. Each column shows a player's age, club, position and division, then a chart of the season against central midfielders in the Beacon League."></a>
+      <figcaption>Compare: put up to four players side by side, including your own starter.</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="shots/how-it-scores-1600.webp"><img src="shots/how-it-scores-800.webp" srcset="shots/how-it-scores-800.webp 800w, shots/how-it-scores-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="How it scores, titled How a standing is worked out, for every position. For strikers, the average match rating counts for 50 percent and three other statistics share the rest, each weight in its own box that you can edit."></a>
+      <figcaption>How it scores: every position's stat mix, open to read and tweak.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section aria-labelledby="limits-title">
-  <h2 id="limits-title">What it cannot do</h2>
+  <h2 id="limits-title">What it will not do</h2>
   <ul class="plain-list">
-    <li>It cannot tell you how good a player secretly is, because it never finds out. It knows what this season's matches recorded, so use it to decide who to scout in the game, not who to sign.</li>
-    <li>The scoring method was tested on one career and one game version.</li>
-    <li>The app is unsigned, so your computer will warn you the first time you open it. <a href="#first-launch">What you will see</a>.</li>
-    <li>Some behaviour is not yet proven on the release packages. <a href="install.html#what-is-not-yet-proven">The full list</a> names each gap.</li>
+    <li>It never reads hidden ratings, so use it to decide who to scout in-game rather than as a blind buy list.</li>
+    <li>v0.1.0 builds are unsigned, so macOS and Windows show a security prompt on first launch (<a href="#first-launch">steps below</a>).</li>
+    <li>Built and tested against Steam builds 27.1.0 and 27.1.1. See <a href="install.html#what-is-not-yet-proven">known gaps</a> for what has not been tested yet.</li>
   </ul>
-</section>
-
-<section aria-labelledby="look-title">
-  <h2 id="look-title">A look inside</h2>
-  <div class="gallery">
-    <figure class="shot">
-      <a href="shots/board-1600.webp"><img src="shots/board-800.webp" srcset="shots/board-800.webp 800w, shots/board-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="The board's sentence: central midfielders standing out one level below Orchard Town, who play like a progressing midfielder, at any price. Under it, how each filter narrowed the list, and a panel explaining how to read the board. The ladder runs down the left edge."></a>
-      <figcaption>The board: one sentence sets the job, and each filter says how many players it left.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="shots/report-1600.webp"><img src="shots/report-800.webp" srcset="shots/report-800.webp 800w, shots/report-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="Part of a player's report: how the player plays, the value, wage and contract, an Add to shortlist button, and a chart of the season's statistics per 90 minutes, each with its place among the group. The footer says match statistics only, and that no ability, potential or attributes are read."></a>
-      <figcaption>A report, with the season at a glance against the player's own group.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="shots/compare-1600.webp"><img src="shots/compare-800.webp" srcset="shots/compare-800.webp 800w, shots/compare-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="Compare, titled Two players, side by side. Each column shows a player's age, club, position and division, then a chart of the season against central midfielders in the Beacon League."></a>
-      <figcaption>Compare: up to four players side by side, including one of your own.</figcaption>
-    </figure>
-    <figure class="shot">
-      <a href="shots/how-it-scores-1600.webp"><img src="shots/how-it-scores-800.webp" srcset="shots/how-it-scores-800.webp 800w, shots/how-it-scores-1600.webp 1600w" sizes="(min-width: 60rem) 33rem, 100vw" width="800" height="439" loading="lazy" alt="How it scores, titled How a standing is worked out, for every position. For strikers, the average match rating counts for 50 percent and three other statistics share the rest, each weight in its own box that you can edit."></a>
-      <figcaption>How it scores: what counts towards a standing at each position, with the weights yours to change.</figcaption>
-    </figure>
-  </div>
 </section>
 
 <section id="download" aria-labelledby="download-title">
   <h2 id="download-title">Download</h2>
-  <p>Version 0.1.0, built from commit <code>98c977aaa8aa</code>. <a href="changelog.html">What changed</a>.</p>
+  <p>Version 0.1.0, built from commit <code>98c977aaa8aa</code> · <a href="changelog.html">Changelog</a> · Both buttons open the latest GitHub release. Intel Macs and Windows on Arm are not supported.</p>
   <div class="downloads">
     <div class="download">
       <h3>Mac</h3>
       <p>Apple Silicon (M1 or later)</p>
       <p><a class="button" href="https://github.com/jtstothard/scorebook/releases/latest">Download for Mac</a></p>
-      <p class="small">Scorebook-0.1.0-macos-arm64.dmg, 32.8 MB</p>
-      <p class="small">SHA-256 checksum:<br><code class="checksum">e479577ffa64da551a528d10b2a547751bc4b16231cf1642b5cf1338223c62ed</code></p>
+      <p class="small">Scorebook-0.1.0-macos-arm64.dmg (32.8 MB)</p>
+      <p class="small">SHA-256:<br><code class="checksum">e479577ffa64da551a528d10b2a547751bc4b16231cf1642b5cf1338223c62ed</code></p>
     </div>
     <div class="download">
       <h3>Windows</h3>
-      <p>64-bit Windows 10 or 11, on Intel or AMD</p>
+      <p>64-bit Windows 10 or 11 (Intel or AMD)</p>
       <p><a class="button" href="https://github.com/jtstothard/scorebook/releases/latest">Download for Windows</a></p>
-      <p class="small">Scorebook_0.1.0_x64-setup.exe, 29.9 MB</p>
-      <p class="small">SHA-256 checksum:<br><code class="checksum">34dd21fa26673fe057b2844fe2290c94615430f589660060a55eb4e1f4bc5172</code></p>
+      <p class="small">Scorebook_0.1.0_x64-setup.exe (29.9 MB)</p>
+      <p class="small">SHA-256:<br><code class="checksum">34dd21fa26673fe057b2844fe2290c94615430f589660060a55eb4e1f4bc5172</code></p>
     </div>
   </div>
-  <p>Both buttons open the latest release on GitHub, where you choose the file. Intel Macs and Windows on Arm are not supported. Sizes are in MB (1,000,000 bytes).</p>
 
-  <h3 id="first-launch">The first time you open it</h3>
-  <p>The app is unsigned. It carries no Apple Developer ID and no Windows code-signing certificate, and neither Apple nor Microsoft has checked it, so your computer will warn you the first time. If you would rather not go past a warning like that, stopping there is a reasonable choice.</p>
+  <h3 id="first-launch">First launch (unsigned v0.1.0 builds)</h3>
+  <p>v0.1.0 does not carry an Apple Developer ID or Windows signing certificate yet, so your OS will warn you the first time you open it.</p>
   <ul>
-    <li><strong>Mac.</strong> Open the disk image, drag Scorebook to Applications and open it from there. macOS says “Scorebook” Not Opened: click <strong>Done</strong>, not <strong>Move to Bin</strong>. Then go to <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> for Scorebook, click <strong>Open Anyway</strong> again in the dialog that follows, and give an administrator’s Touch ID or password if asked.</li>
-    <li><strong>Windows.</strong> Open the installer. If <strong>Open File - Security Warning</strong> says the publisher could not be verified, choose <strong>Run</strong>. Windows SmartScreen may instead show <strong>Windows protected your PC</strong>; that has not yet been seen with this installer. If it appears, <strong>More info</strong> then <strong>Run anyway</strong> goes on. The app installs for your account only and needs no administrator password.</li>
+    <li><strong>Mac:</strong> Drag Scorebook to Applications and open it. When macOS says "Scorebook" Not Opened, click <strong>Done</strong> (not Move to Bin), open <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> beside Scorebook, and confirm.</li>
+    <li><strong>Windows:</strong> Run the installer. If <strong>Open File - Security Warning</strong> appears, click <strong>Run</strong>. If SmartScreen shows <strong>Windows protected your PC</strong>, click <strong>More info</strong> then <strong>Run anyway</strong>. Installs for your account only, no admin password needed.</li>
   </ul>
-  <p><a href="install.html#first-launch-on-a-mac">Every warning, word for word</a>, with what to expect at each step.</p>
+  <p><a href="install.html#first-launch-on-a-mac">Full install guide with exact prompts</a>.</p>
 
-  <h3 id="check">Check your download</h3>
-  <p>Work out the file's SHA-256 checksum on your computer and compare it with the one above. Every character must match.</p>
-  <p>Mac, in Terminal:</p>
+  <h3 id="check">Verify your download</h3>
+  <p>Compare the SHA-256 checksum against the value above (every character should match):</p>
+  <p class="small">Mac (Terminal):</p>
   <pre tabindex="0"><code>shasum -a 256 ~/Downloads/Scorebook-0.1.0-macos-arm64.dmg</code></pre>
-  <p>Windows, in PowerShell (it prints the same value in capital letters):</p>
+  <p class="small">Windows (PowerShell):</p>
   <pre tabindex="0"><code>Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\Scorebook_0.1.0_x64-setup.exe"</code></pre>
-  <p>A matching checksum shows the file is the one listed here and arrived intact. It does not show who made it, and it is not a substitute for Apple's or Microsoft's checks.</p>
 </section>
 
 <section aria-labelledby="requirements-title">
@@ -135,28 +132,30 @@
     <table>
       <thead><tr><th scope="col"><span class="visually-hidden">Requirement</span></th><th scope="col">Mac</th><th scope="col">Windows</th></tr></thead>
       <tbody>
-        <tr><th scope="row">System</th><td>Apple Silicon (M1 or later). The app declares macOS 12 or later; it has been tested only on macOS 26.3.1, so older versions are not yet proven.</td><td>64-bit Windows 10 or 11 on Intel or AMD. Tested on Windows 11 Pro only, so Windows 10 is not yet proven. Needs Microsoft's WebView2, which Windows 11 includes; the installer downloads it if missing.</td></tr>
-        <tr><th scope="row">Installed</th><td>About 118 MB</td><td>About 114 MB</td></tr>
-        <tr><th scope="row">The game</th><td colspan="2">Football Manager 27, version 27.1.0 or 27.1.1, from Steam. To read the running game on a Mac, Steam must be open and signed in. The Epic and Game Pass copies have not been tried.</td></tr>
-        <tr><th scope="row">Internet</th><td colspan="2">Not needed to read a career once the app is installed. Full offline use is not yet proven on the installed apps.</td></tr>
+        <tr><th scope="row">OS</th><td>Apple Silicon (M1 or later), macOS 12+ (tested on macOS 26.3.1).</td><td>64-bit Windows 10 or 11 on Intel or AMD (tested on Windows 11 Pro; installs WebView2 if missing).</td></tr>
+        <tr><th scope="row">Disk space</th><td>About 118 MB</td><td>About 114 MB</td></tr>
+        <tr><th scope="row">Game</th><td colspan="2">Football Manager 27, build 27.1.0 or 27.1.1 (Steam). Steam must be open for live Mac reads. Epic and Game Pass are untested.</td></tr>
+        <tr><th scope="row">Network</th><td colspan="2">Not needed to read a career once installed. <a href="install.html#system-requirements">Memory and timing notes</a>.</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Memory and timing figures from test builds are on <a href="install.html#system-requirements">the install page</a>.</p>
 </section>
 
-<section id="support" aria-labelledby="support-title">
-  <h2 id="support-title">Support the project</h2>
-  <p>If Scorebook is useful in your save, you can <a href="https://ko-fi.com/trshpotato">support the project on Ko-fi</a>. Donations go towards Apple and Windows code-signing certificates first, so future builds can open without unsigned-app warnings.</p>
-  <p>An optional paid AI service of our own may come after launch, so that you would not need an account with an AI provider. Nothing about it is decided: there is no price and no date, and it may not happen. The AI in the app stays optional and off until you switch it on.</p>
-  <p>Need install help, found a problem, or want to share scouting feedback? Join the <a href="https://discord.gg/z4sQn9rGYM">Scorebook Discord</a> or report an issue in <a href="https://github.com/jtstothard/scorebook/issues">GitHub Issues</a>.</p>
+<section id="support" class="support-band" aria-labelledby="support-title">
+  <h2 id="support-title">Support Scorebook</h2>
+  <p>Donations on Ko-fi go towards Apple Developer and Windows code-signing certificates first, so future builds open cleanly without OS security warnings. Supporters who link Discord get the Supporter role automatically.</p>
+  <p class="actions">
+    <a class="button button-tape" href="https://ko-fi.com/trshpotato">Support on Ko-fi</a>
+    <a class="button button-quiet" href="https://discord.gg/z4sQn9rGYM">Join Discord</a>
+    <a class="button button-quiet" href="https://github.com/jtstothard/scorebook/issues">GitHub Issues</a>
+  </p>
 </section>
 
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
 <p>Scorebook v0.1.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
-<p>This site sets no cookies, runs no scripts and counts no visitors. Its typefaces are Barlow and Charis SIL, under the <a href="font-licences.html">SIL Open Font License</a>.</p>
+<p>No cookies, no scripts, no analytics. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
 </html>
