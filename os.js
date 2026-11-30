@@ -1,4 +1,4 @@
-// Minimal local OS detector for the Download and First Launch sections.
+// Minimal local OS detector for download, install, and docs pages.
 // No cookies, no storage, no network requests. Without JS both OSs stay visible.
 ;(function () {
   var root = document.documentElement
@@ -28,9 +28,22 @@
     }
   }
 
+  function revealHashTarget() {
+    var hash = location.hash ? location.hash.slice(1) : ""
+    if (!hash) return
+    var target = document.getElementById(hash)
+    if (!target) return
+    var gated = target.closest("[data-for-os]")
+    if (!gated) return
+    var needed = gated.getAttribute("data-for-os")
+    if (needed && root.dataset.os !== "all" && root.dataset.os !== needed) {
+      sync(needed)
+      target.scrollIntoView()
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var switchers = document.querySelectorAll("[data-os-switcher]")
-    if (!switchers.length) return
     for (var i = 0; i < switchers.length; i++) {
       switchers[i].hidden = false
       switchers[i].addEventListener("click", function (event) {
@@ -40,5 +53,8 @@
       })
     }
     sync(root.dataset.os || "all")
+    revealHashTarget()
   })
+
+  window.addEventListener("hashchange", revealHashTarget)
 })()

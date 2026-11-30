@@ -718,8 +718,14 @@ html[data-os="win"] .hero-os-tag[data-for-os="win"] {
 }
 
 html[data-os="mac"] [data-for-os="win"],
-html[data-os="win"] [data-for-os="mac"] {
+html[data-os="win"] [data-for-os="mac"],
+html[data-os="mac"] .os-both-only,
+html[data-os="win"] .os-both-only {
   display: none;
+}
+
+.doc .os-switcher {
+  margin: 0 0 24px;
 }
 
 .os-switcher {

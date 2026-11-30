@@ -26,9 +26,11 @@
 <main id="content" tabindex="-1">
 <article class="doc">
 <h1 id="removing-scorebook">Removing Scorebook</h1>
+<div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system"><span class="os-switcher-label">Showing instructions for</span><div class="os-switcher-pills"><button type="button" data-os-pick="mac" aria-pressed="false">Mac</button><button type="button" data-os-pick="win" aria-pressed="false">Windows</button><button type="button" data-os-pick="all" aria-pressed="true">Both</button></div></div>
 
 <p>Quit Scorebook first. Your career book holds every reading and kept report. If you might want them later, use <strong>Save a copy to a file</strong> on the Readings page, or copy the folder somewhere safe, before you delete it.</p>
 <p>Neither system's removal touches Football Manager, your saves or Steam: Scorebook never wrote to any of them.</p>
+<div class="os-section" data-for-os="win">
 <h2 id="windows">Windows</h2>
 <p>Open <strong>Settings → Apps → Installed apps</strong>, find Scorebook and choose <strong>Uninstall</strong>. The uninstaller offers one choice, a tick box labelled:</p>
 <blockquote><p>Delete settings, logs and cache (keeps Documents\Scorebook)</p></blockquote>
@@ -48,6 +50,8 @@
 <p><strong>An empty <code>%LOCALAPPDATA%\io.github.jtstothard.scorebook</code> folder can be left behind.</strong> If the app was ever launched, the uninstaller may leave this folder empty. In Windows testing of the release candidate (a demonstration launch, then a silent uninstall with no tick), the only thing left was that empty folder. It holds nothing, and you can delete it yourself: open <code>%LOCALAPPDATA%</code> (paste it into File Explorer's address bar) and delete the folder. If the folder is not empty, it holds the logs, the web view's cache and the AI's settings listed above, so delete it only if you want those gone as well. Whether the tick removes an empty one on every machine is not yet proven.</p>
 <p>Both choices were run on an installed copy during acceptance testing. Without the tick, the app and its uninstall entry went and every settings and career-book file stayed byte for byte. With the tick, the two folders above went too, and the four career-book files stayed byte for byte. The release installer also removed its registry key with either choice and in silent mode. Whether an uninstall removes a saved AI key has not yet been tested on an installed Windows copy.</p>
 <p>If you saved exports or career-book copies elsewhere, they stay where you put them.</p>
+
+</div><div class="os-section" data-for-os="mac">
 <h2 id="macos">macOS</h2>
 <p>There is no uninstaller on a Mac. Dragging the app to the Bin removes only the app. To remove everything, delete each item below. Folders under <code>~/Library</code> are hidden by default: in the Finder choose <strong>Go → Go to Folder…</strong> and paste the path.</p>
 <p><strong>The app</strong></p>
@@ -73,7 +77,7 @@
 </ul>
 <p><strong>Temporary files</strong></p>
 <ul>
-<li>On a Mac, <code>si.sock</code> inside the app's settings folder (<code>~/Library/Application Support/io.github.jtstothard.scorebook</code>) exists only while the app runs and is removed when it quits. Beside it is <code>si.lock</code>, an empty file that the app keeps for the first launch to hold while it runs, so that two launches at the same moment cannot both become the first. The app never deletes <code>si.lock</code>, so it stays after you quit, and it is not a folder. It holds no information. Deleting the settings folder removes both with the rest. If the path to that folder is very long (100 characters or more), the app keeps the two files in a folder named <code>si-</code> and a short code inside your temporary folder instead (<code>$TMPDIR</code>); macOS clears it in time, and you can delete it. Earlier builds kept the socket at <code>/tmp/io_github_jtstothard_scorebook_si.sock</code>, which is gone at the next restart. On Windows the single-instance check is a named mutex and leaves nothing.</li>
+<li data-for-os="mac">On a Mac, <code>si.sock</code> inside the app's settings folder (<code>~/Library/Application Support/io.github.jtstothard.scorebook</code>) exists only while the app runs and is removed when it quits. Beside it is <code>si.lock</code>, an empty file that the app keeps for the first launch to hold while it runs, so that two launches at the same moment cannot both become the first. The app never deletes <code>si.lock</code>, so it stays after you quit, and it is not a folder. It holds no information. Deleting the settings folder removes both with the rest. If the path to that folder is very long (100 characters or more), the app keeps the two files in a folder named <code>si-</code> and a short code inside your temporary folder instead (<code>$TMPDIR</code>); macOS clears it in time, and you can delete it. Earlier builds kept the socket at <code>/tmp/io_github_jtstothard_scorebook_si.sock</code>, which is gone at the next restart. On Windows the single-instance check is a named mutex and leaves nothing.</li>
 <li>A folder named <code>scorebook-loader-…</code> in your temporary folder exists while a game started from Scorebook runs. Scorebook sweeps old ones when it next starts a game, and macOS clears the temporary folder itself.</li>
 <li>Empty folders can remain under <code>$TMPDIR/&lt;identifier&gt;/WebKit/...</code>. macOS clears them itself.</li>
 </ul>
@@ -94,6 +98,7 @@
 <p>These steps passed on an installed Mac test build, which uses an identifier of its own. Empty temporary WebKit folders remained, and the career-book backup was byte-identical. The same walkthrough with the release build has not yet been done.</p>
 <h3 id="if-you-used-an-earlier-test-build">If you used an earlier test build</h3>
 <p>A build from before the first release kept its files under another identifier, <code>dev.scorebook.placeholder</code>. When you first opened this app it copied your settings from there and left the earlier files in place, so they are still on the disk, and removing Scorebook as above does not touch them. Delete them if you want them gone (the career book is not among them: it is <code>Documents/Scorebook</code> for both).</p>
+<div class="os-section" data-for-os="mac">
 <p>On a Mac:</p>
 <pre tabindex="0"><code data-lang="sh">rm -rf ~/Library/Application\ Support/dev.scorebook.placeholder \
   ~/Library/Logs/dev.scorebook.placeholder \
@@ -101,7 +106,9 @@
   ~/Library/Caches/dev.scorebook.placeholder \
   ~/Library/Preferences/dev.scorebook.placeholder.plist
 security delete-generic-password -s io.scorebook.question-box</code></pre>
+</div>
 <p>Run the last line until it says the item could not be found; it removes the earlier AI key if you saved one. On Windows, delete <code>%APPDATA%\dev.scorebook.placeholder\</code> and <code>%LOCALAPPDATA%\dev.scorebook.placeholder\</code> (the earlier AI key is encrypted inside the second).</p>
+</div>
 </article>
 </main>
 <footer class="site-footer">

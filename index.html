@@ -150,7 +150,7 @@
     <li data-for-os="mac"><strong>Mac:</strong> Drag Scorebook to Applications and open it. When macOS says "Scorebook" Not Opened, click <strong>Done</strong> (not Move to Bin), open <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> beside Scorebook, and confirm.</li>
     <li data-for-os="win"><strong>Windows:</strong> Run the installer. If <strong>Open File - Security Warning</strong> appears, click <strong>Run</strong>. If SmartScreen shows <strong>Windows protected your PC</strong>, click <strong>More info</strong> then <strong>Run anyway</strong>. Installs for your account only, no admin password needed.</li>
   </ul>
-  <p><a href="install.html#first-launch-on-a-mac">Full install guide with exact prompts</a>.</p>
+  <p><a data-for-os="mac" href="install.html#first-launch-on-a-mac">Full Mac install guide with exact prompts</a><span class="os-both-only"> · </span><a data-for-os="win" href="install.html#first-launch-on-windows">Full Windows install guide with exact prompts</a>.</p>
 
   <h3 id="check">Verify your download</h3>
   <p>Compare the SHA-256 checksum against the value above (every character should match):</p>
@@ -168,11 +168,11 @@
   <h2 id="requirements-title">System requirements</h2>
   <div class="table-scroll" role="region" tabindex="0" aria-label="Table: system requirements">
     <table>
-      <thead><tr><th scope="col"><span class="visually-hidden">Requirement</span></th><th scope="col">Mac</th><th scope="col">Windows</th></tr></thead>
+      <thead><tr><th scope="col"><span class="visually-hidden">Requirement</span></th><th scope="col" data-for-os="mac">Mac</th><th scope="col" data-for-os="win">Windows</th></tr></thead>
       <tbody>
-        <tr><th scope="row">OS</th><td>Apple Silicon (M1 or later), macOS 12+ (tested on macOS 26.3.1).</td><td>64-bit Windows 10 or 11 on Intel or AMD (tested on Windows 11 Pro; installs WebView2 if missing).</td></tr>
-        <tr><th scope="row">Disk space</th><td>About 118 MB</td><td>About 114 MB</td></tr>
-        <tr><th scope="row">Game</th><td colspan="2">Football Manager 27, build 27.1.0 or 27.1.1 (Steam). Steam must be open for live Mac reads. Epic and Game Pass are untested.</td></tr>
+        <tr><th scope="row">OS</th><td data-for-os="mac">Apple Silicon (M1 or later), macOS 12+ (tested on macOS 26.3.1).</td><td data-for-os="win">64-bit Windows 10 or 11 on Intel or AMD (tested on Windows 11 Pro; installs WebView2 if missing).</td></tr>
+        <tr><th scope="row">Disk space</th><td data-for-os="mac">About 118 MB</td><td data-for-os="win">About 114 MB</td></tr>
+        <tr><th scope="row">Game</th><td colspan="2">Football Manager 27, build 27.1.0 or 27.1.1 (Steam). <span data-for-os="mac">Steam must be open for live Mac reads. </span>Epic and Game Pass are untested.</td></tr>
         <tr><th scope="row">Network</th><td colspan="2">Not needed to read a career once installed. <a href="install.html#system-requirements">Memory and timing notes</a>.</td></tr>
       </tbody>
     </table>

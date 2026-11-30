@@ -26,7 +26,8 @@
 <main id="content" tabindex="-1">
 <article class="doc">
 <h1 id="download-and-first-launch">Download and first launch</h1>
-<nav class="contents" aria-label="On this page"><h2 class="contents-title">On this page</h2><ol><li><a href="#download">Download</a></li><li><a href="#what-it-does-on-your-computer">What it does on your computer</a></li><li><a href="#two-ways-to-read-your-career">Two ways to read your career</a></li><li><a href="#supported-game-version">Supported game version</a></li><li><a href="#first-launch-on-a-mac">First launch on a Mac</a></li><li><a href="#first-launch-on-windows">First launch on Windows</a></li><li><a href="#check-your-download">Check your download</a></li><li><a href="#system-requirements">System requirements</a></li><li><a href="#what-is-not-yet-proven">What is not yet proven</a></li></ol></nav>
+<div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system"><span class="os-switcher-label">Showing instructions for</span><div class="os-switcher-pills"><button type="button" data-os-pick="mac" aria-pressed="false">Mac</button><button type="button" data-os-pick="win" aria-pressed="false">Windows</button><button type="button" data-os-pick="all" aria-pressed="true">Both</button></div></div>
+<nav class="contents" aria-label="On this page"><h2 class="contents-title">On this page</h2><ol><li><a href="#download">Download</a></li><li><a href="#what-it-does-on-your-computer">What it does on your computer</a></li><li><a href="#two-ways-to-read-your-career">Two ways to read your career</a></li><li><a href="#supported-game-version">Supported game version</a></li><li data-for-os="mac"><a href="#first-launch-on-a-mac">First launch on a Mac</a></li><li data-for-os="win"><a href="#first-launch-on-windows">First launch on Windows</a></li><li><a href="#check-your-download">Check your download</a></li><li><a href="#system-requirements">System requirements</a></li><li><a href="#what-is-not-yet-proven">What is not yet proven</a></li></ol></nav>
 <p>Scorebook is a scouting app for Football Manager 27 on Apple Silicon Macs and Windows PCs. Pick a job at your club, see who stands out among the regulars at that position a level below you, and keep the reports you want to come back to. It runs on your computer and needs no account.</p>
 <p>Each of Football Manager 27's ten positions is compared on its own — goalkeeper, centre-back, full-back, wing-back, defensive midfielder, central midfielder, wide midfielder, attacking midfielder, winger and striker — and the Style control can look for the game's own in-possession roles at a position (a Deep-Lying Playmaker at defensive midfield) as well as the ready-made profiles. It is <strong>not yet proven</strong> that a role style finds players for the role better than the usual style does.</p>
 <p>Before you download, three things to know:</p>
@@ -39,8 +40,8 @@
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Download"><table>
 <thead><tr><th></th><th>File</th><th>Size</th><th>SHA-256 checksum</th></tr></thead>
 <tbody>
-<tr><td><strong>Mac</strong> (Apple Silicon: M1 or later)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.1.0/Scorebook-0.1.0-macos-arm64.dmg">Scorebook-0.1.0-macos-arm64.dmg</a></td><td>32.8 MB</td><td><code>e479577ffa64da551a528d10b2a547751bc4b16231cf1642b5cf1338223c62ed</code></td></tr>
-<tr><td><strong>Windows</strong> (64-bit Intel or AMD)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.1.0/Scorebook_0.1.0_x64-setup.exe">Scorebook_0.1.0_x64-setup.exe</a></td><td>29.9 MB</td><td><code>34dd21fa26673fe057b2844fe2290c94615430f589660060a55eb4e1f4bc5172</code></td></tr>
+<tr data-for-os="mac"><td><strong>Mac</strong> (Apple Silicon: M1 or later)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.1.0/Scorebook-0.1.0-macos-arm64.dmg">Scorebook-0.1.0-macos-arm64.dmg</a></td><td>32.8 MB</td><td><code>e479577ffa64da551a528d10b2a547751bc4b16231cf1642b5cf1338223c62ed</code></td></tr>
+<tr data-for-os="win"><td><strong>Windows</strong> (64-bit Intel or AMD)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.1.0/Scorebook_0.1.0_x64-setup.exe">Scorebook_0.1.0_x64-setup.exe</a></td><td>29.9 MB</td><td><code>34dd21fa26673fe057b2844fe2290c94615430f589660060a55eb4e1f4bc5172</code></td></tr>
 </tbody></table></div>
 <p>Intel Macs and Windows on Arm are not supported.</p>
 <p>The sizes above are in MB (1,000,000 bytes).</p>
@@ -64,7 +65,7 @@
 <li><strong>Read the running game,</strong> without saving.
 <ul>
 <li>On Windows, load your career in the game and press read.</li>
-<li>On a Mac, macOS does not let one app read another, so the app starts Football Manager for you with a small read-only helper loaded into it, and asks you first. Steam must be open and signed in. The helper stops when the game quits, and nothing in your Steam installation is changed. If you would rather not have anything loaded into the game, use a save file for the fuller reading. Whether Steam's overlay, playtime and Cloud sync behave exactly as they do when you press Play in Steam is <strong>not yet proven</strong>. Online play with the helper loaded has not been tested.</li>
+<li data-for-os="mac">On a Mac, macOS does not let one app read another, so the app starts Football Manager for you with a small read-only helper loaded into it, and asks you first. Steam must be open and signed in. The helper stops when the game quits, and nothing in your Steam installation is changed. If you would rather not have anything loaded into the game, use a save file for the fuller reading. Whether Steam's overlay, playtime and Cloud sync behave exactly as they do when you press Play in Steam is <strong>not yet proven</strong>. Online play with the helper loaded has not been tested.</li>
 </ul></li>
 </ul>
 <h2 id="supported-game-version">Supported game version</h2>
@@ -77,6 +78,7 @@
 <li>Version 27.1.1 has been checked on the patched game on both Windows and a Mac, and earlier installed test builds read it live and from saves. The same checks on the release packages themselves are still to do.</li>
 <li>Save files from the Epic and Game Pass copies of the game are expected to read, and the app looks for those installations to get league names, but neither has been tried. That is not yet proven.</li>
 </ul>
+<div class="os-section" data-for-os="mac">
 <h2 id="first-launch-on-a-mac">First launch on a Mac</h2>
 <p>The app is unsigned: it carries no Apple Developer ID and has not been checked by Apple (notarised). macOS will therefore block it the first time. This is what you will see.</p>
 <ol>
@@ -94,6 +96,8 @@
 <p>The buttons are <strong>Don't Allow</strong> and <strong>Allow</strong>. This was seen on a 0.1.0 test build on a Mac, opened as a fresh download; choosing <strong>Allow</strong> let the app create its folder, and the permission was still <strong>Allowed</strong> afterwards. macOS may ask again after an update, because an unsigned app's identity changes with every build; that has not been tried (not yet proven). What the app does if you choose <strong>Don't Allow</strong> has not been tried on an installed build (not yet proven). The 27 November test Mac had iCloud Desktop &amp; Documents enabled and showed no prompt. Whether that setting changes the prompt is <strong>not yet proven</strong>.</p></li>
 </ol>
 <p>Why stopping at step 2 is reasonable: the warning is accurate. Apple has not checked this app. A matching checksum (below) shows the file is the one published here and arrived intact. It does not show who made it, and it is not a substitute for Apple's check.</p>
+
+</div><div class="os-section" data-for-os="win">
 <h2 id="first-launch-on-windows">First launch on Windows</h2>
 <p>The installer is unsigned: it carries no Windows code-signing certificate. Windows may warn you. Which warning you see depends on how the file arrived and on your Windows settings.</p>
 <p><strong>The &quot;Open File - Security Warning&quot; prompt.</strong> This is what Windows 11 showed for the real installer marked as downloaded from the internet:</p>
@@ -104,12 +108,17 @@
 <p>After either prompt, the installer runs. It installs for your Windows account only, into <code>%LOCALAPPDATA%\Scorebook</code>, and asks for no administrator password. Open Scorebook from the Start menu.</p>
 <p><strong>Smart App Control.</strong> If Windows has Smart App Control switched on, it can refuse unsigned apps with no way to continue. How it treats this installer has not yet been tested.</p>
 <p>Why stopping at either prompt is reasonable: Windows is telling the truth. It cannot tell who made the file. A matching checksum shows the file is the one published here and arrived intact. It does not show who made it.</p>
-<h2 id="check-your-download">Check your download</h2>
+
+</div><h2 id="check-your-download">Check your download</h2>
 <p>Each file's SHA-256 checksum is in the table above. Work it out on your computer and compare. Every character must match.</p>
+<div class="os-section" data-for-os="mac">
 <p><strong>Mac.</strong> Open Terminal (in Applications → Utilities) and run:</p>
 <pre tabindex="0"><code data-lang="sh">shasum -a 256 ~/Downloads/Scorebook-0.1.0-macos-arm64.dmg</code></pre>
+</div>
+<div class="os-section" data-for-os="win">
 <p><strong>Windows.</strong> Open PowerShell and run:</p>
 <pre tabindex="0"><code data-lang="powershell">Get-FileHash -Algorithm SHA256 &quot;$env:USERPROFILE\Downloads\Scorebook_0.1.0_x64-setup.exe&quot;</code></pre>
+</div>
 <p>Or, in Command Prompt:</p>
 <pre tabindex="0"><code data-lang="bat">certutil -hashfile &quot;%USERPROFILE%\Downloads\Scorebook_0.1.0_x64-setup.exe&quot; SHA256</code></pre>
 <p>PowerShell prints the checksum in capital letters. That is the same value.</p>
@@ -117,22 +126,22 @@
 <h2 id="system-requirements">System requirements</h2>
 <p>The memory and timing figures below come from earlier test builds. Figures for the release packages themselves are still to be measured.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: System requirements"><table>
-<thead><tr><th></th><th>Mac</th><th>Windows</th></tr></thead>
+<thead><tr><th></th><th data-for-os="mac">Mac</th><th data-for-os="win">Windows</th></tr></thead>
 <tbody>
-<tr><td>System</td><td>Apple Silicon (M1 or later). The app declares macOS 12 or later; it has been tested only on macOS 26.3.1, so older versions are not yet proven.</td><td>64-bit Windows 10 or 11 on Intel or AMD. Tested on Windows 11 Pro only, so Windows 10 is not yet proven. Needs Microsoft's WebView2 component, which Windows 11 includes; the installer downloads it if missing.</td></tr>
-<tr><td>Download</td><td>See the download table above</td><td>See the download table above</td></tr>
-<tr><td>Installed</td><td>about 118 MB</td><td>about 114 MB (measured in Windows testing)</td></tr>
-<tr><td>Each reading in the career book</td><td>a few MB. A 43,746-player save took 8.1 MB in the earlier storage format; new readings use a smaller format whose size on that save is not yet measured.</td><td>the same</td></tr>
-<tr><td>Memory during save import and report</td><td>In Mac testing the page's process peaked at 519–654 MiB across six runs with the May save, three with VoiceOver on. All the app's processes together peaked at 1.26–1.68 GiB.</td><td>With the core process on, Windows testing measured 415–417 MiB for the page and about 1,355 MiB across all the app's processes.</td></tr>
-<tr><td>Memory once the board is showing</td><td>about 0.3 GB with one 30,000-player reading open</td><td>about 0.6 GB after the same two saves</td></tr>
-<tr><td>Time to read a save</td><td>8–11 seconds to a named player in earlier Mac test builds.</td><td>About 11 seconds to a named player in Windows testing with the core process on.</td></tr>
+<tr><td>System</td><td data-for-os="mac">Apple Silicon (M1 or later). The app declares macOS 12 or later; it has been tested only on macOS 26.3.1, so older versions are not yet proven.</td><td data-for-os="win">64-bit Windows 10 or 11 on Intel or AMD. Tested on Windows 11 Pro only, so Windows 10 is not yet proven. Needs Microsoft's WebView2 component, which Windows 11 includes; the installer downloads it if missing.</td></tr>
+<tr><td>Download</td><td data-for-os="mac">See the download table above</td><td data-for-os="win">See the download table above</td></tr>
+<tr><td>Installed</td><td data-for-os="mac">about 118 MB</td><td data-for-os="win">about 114 MB (measured in Windows testing)</td></tr>
+<tr><td>Each reading in the career book</td><td data-for-os="mac">a few MB. A 43,746-player save took 8.1 MB in the earlier storage format; new readings use a smaller format whose size on that save is not yet measured.</td><td data-for-os="win">the same</td></tr>
+<tr><td>Memory during save import and report</td><td data-for-os="mac">In Mac testing the page's process peaked at 519–654 MiB across six runs with the May save, three with VoiceOver on. All the app's processes together peaked at 1.26–1.68 GiB.</td><td data-for-os="win">With the core process on, Windows testing measured 415–417 MiB for the page and about 1,355 MiB across all the app's processes.</td></tr>
+<tr><td>Memory once the board is showing</td><td data-for-os="mac">about 0.3 GB with one 30,000-player reading open</td><td data-for-os="win">about 0.6 GB after the same two saves</td></tr>
+<tr><td>Time to read a save</td><td data-for-os="mac">8–11 seconds to a named player in earlier Mac test builds.</td><td data-for-os="win">About 11 seconds to a named player in Windows testing with the core process on.</td></tr>
 </tbody></table></div>
 <p>The game: Football Manager 27, version 27.1.0 or 27.1.1, from Steam. To read the running game on a Mac, Steam must be open and signed in. Once it is installed the app is designed to work with no internet connection; full offline use of the installed apps has not yet been tested.</p>
 <h2 id="what-is-not-yet-proven">What is not yet proven</h2>
 <p>These are honest gaps at this version. Each is tracked.</p>
 <ul>
-<li>On a Mac, the fallback to the older version file and the number of name lookups have not been traced. The request for the current file was traced on both systems.</li>
-<li>On a Mac, taking up a newer signed version file in the installed app and then reading the restored game version has not been tested. It passed in Windows testing with a signed file from a local test site.</li>
+<li data-for-os="mac">On a Mac, the fallback to the older version file and the number of name lookups have not been traced. The request for the current file was traced on both systems.</li>
+<li data-for-os="mac">On a Mac, taking up a newer signed version file in the installed app and then reading the restored game version has not been tested. It passed in Windows testing with a signed file from a local test site.</li>
 <li>The AI's send previews and flows have been tried in Windows testing; the same flows in the installed Mac app have not.</li>
 <li>Whether iCloud Desktop &amp; Documents changes the Documents prompt, and whether the prompt comes back after an update.</li>
 <li>Where the first player sits at 200% zoom on the release installers. Windows testing confirmed the zoom shortcuts and sideways reflow at 400%.</li>
