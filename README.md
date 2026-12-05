@@ -13,7 +13,7 @@ The launch builds are unsigned. Your computer may warn you the first time you op
 
 ## Licence and support
 
-Scorebook v0.1.1 is free for personal, non-commercial use under the [end-user licence](LICENSE). Other uses require a separate licence. Copyright © 2026 Jay Stothard. The source code is private.
+Scorebook v0.1.2 is free for personal, non-commercial use under the [end-user licence](LICENSE). Other uses require a separate licence. Copyright © 2026 Jay Stothard. The source code is private.
 
 Scorebook is an independent project and is not affiliated with, endorsed by or sponsored by Sports Interactive or SEGA.
 
