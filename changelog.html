@@ -26,10 +26,47 @@
 <main id="content" tabindex="-1">
 <article class="doc">
 <h1 id="changelog">Changelog</h1>
+<div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system"><span class="os-switcher-label">Showing instructions for</span><div class="os-switcher-pills"><button type="button" data-os-pick="mac" aria-pressed="false">Mac</button><button type="button" data-os-pick="win" aria-pressed="false">Windows</button><button type="button" data-os-pick="all" aria-pressed="true">Both</button></div></div>
 
 <p>Notable changes to the app, for the people who use it. Dates are real-world dates. The format follows <a href="https://keepachangelog.com">Keep a Changelog</a>, and the app will follow semantic versioning from its first public release.</p>
 <h2 id="unreleased">[Unreleased]</h2>
-<p>Changes made after v0.1.0 is published will be listed here.</p>
+<p>Changes made after v0.1.1 is published will be listed here.</p>
+<h2 id="011---2026-12-05">[0.1.1] - 2026-12-05</h2>
+<p>Follow-up release focused on keeping up with a running game, four more languages, navigation, squad planning, AI chat, wide-midfielder roles, and speed.</p>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li data-for-os="mac"><strong>On a Mac, the app kept hold of every reading it took.</strong> While it kept up with the game, each reading stayed in memory until you quit, so a long session could fill it. Before the fix, one test career grew from 640 MB after the first reading to 1,311 MB after the fifth. It now stays between 427 and 466 MB over eight. If your Mac slowed down or crashed while Scorebook was keeping up, this may have been why, but that is <strong>not yet proven</strong>. The Windows app uses a different web engine, and tests of that engine did not show the fault. The installed Windows app has not yet been measured. </li>
+<li><strong>Less waiting after a live reading.</strong> Each reading does less repeat work before it is saved, and opening a player's history no longer holds up the rest of the app. With Football Manager in front, a Mac gives the game most of the processor: in one test the same reading took about 3 seconds with Scorebook in front and 44 to 59 seconds with the game in front. </li>
+<li><strong>AI answers are kept, and more of them can be read.</strong> An answer, or one still being written, stays when you change page or tab. Replies from more providers are understood. </li>
+<li><strong>The check on what the AI may not say now covers the new languages.</strong> A sentence that claims a player's ability, potential, attributes or personality was removed only when it was in English. Scorebook now also looks for such claims in Ukrainian, Brazilian Portuguese, Spanish and Turkish. The word lists for these have <strong>not yet been checked by native speakers</strong>, so an unusual wording may still get through. The AI is never sent any of these, so such a claim would be its own invention. </li>
+<li><strong>Where to look first</strong> on Your squad now starts from the lineup you have set in Shape and who covers each place. Before the season has figures of its own, it uses the scores your squad already has. </li>
+<li><strong>Keep up with the game stays on after you quit.</strong> Whether it is on, and how often it reads, was forgotten each time the app closed. It is now remembered for each career. </li>
+<li><strong>Settings you change stay changed when the window reloads.</strong> Until you restarted the app, a reload brought back the theme and the other settings as they were when it started. </li>
+<li><strong>Notices stay out of the way.</strong> What changed since your last visit is now a small floating notice, and notices stay compact at 200% zoom. </li>
+</ul>
+<h3 id="changed-and-added">Changed and added</h3>
+<ul>
+<li><p><strong>Four more languages:</strong> Ukrainian, Brazilian Portuguese, Spanish and Turkish, in Settings under <strong>Display &amp; keys</strong>. The app starts in your system's language where it has it. The translations were drafted with AI and have <strong>not yet been checked by native speakers</strong>. The user guide is in English only, and the AI is asked to write in English; that every AI does so is <strong>not yet proven</strong>. </p></li>
+<li><p><strong>Your Football Manager shortlists come in with a save.</strong> Reading a save also brings in the player shortlists in it, ready to choose under <strong>FM shortlist</strong> on a board, with no export needed. A live reading does not bring them in. Checked against 27.1.1 test saves from Windows and a Mac. </p></li>
+<li><p><strong>Big tables open at once.</strong> A table of thousands of players shows its first page straight away and fills in the rest while you look. </p></li>
+<li><p><strong>Persistent AI chat popover, scout voices, and confirmed app actions.</strong> The top bar now includes an <strong>AI chat</strong> popover with a separate conversation per career, routing on-page AI actions and free-form questions into one place without reflowing the page. In Settings under AI, you can choose from four scout voices (<strong>Kit</strong>, <strong>Marlow</strong>, <strong>Scout</strong>, and <strong>Rook</strong>); the choice changes only tone, never standings, the ladder, or any check. The chat can also run grounded app actions: opening a report, opening a board, comparing 2 to 4 players, or applying board filters (with one-click Undo). Actions that change your career book (shortlisting a player or pencilling them into a Shape slot) always wait for confirmation on a card and provide scoped Undo. </p></li>
+<li><p><strong>Reworked Your squad.</strong> <strong>Shape</strong> is now the default tab on Your squad. The second tab is <strong>Squad health</strong>, bringing together your contract and weekly wage expiry horizon, minute-weighted age and succession bands, and a position-by-position league benchmark with direct links into Shape. </p></li>
+<li><p><strong>Welcome screen, Overview landing, and logo navigation.</strong> Returning users now open straight to an instant <strong>Welcome</strong> screen to continue their last career, open another career, or start a new reading without waiting for the previous save to load automatically. Opening a career lands on <strong>Overview</strong> (the job picker), and clicking the <strong>Scorebook</strong> logo in the top bar returns to Overview. </p></li>
+<li><p><strong>Clearer dynamic league ladder notes.</strong> Boards, reports, and the Ladder page now state plainly that division levels are measured fresh from your save on each reading from player values aged 23 to 30, and update automatically as seasons progress, while manual moves stay marked as yours. </p></li>
+<li><p><strong>Wide-midfielder in-possession roles.</strong> Added FM27's four in-possession roles for <code>M (R/L)</code>: Wide Midfielder (<code>WM</code>), Winger (<code>W</code>), Inside Winger (<code>IW</code>), and Playmaking Winger (<code>PW</code>).</p></li>
+<li><p><strong>Speed, smaller bundles, and responsiveness.</strong> Opening the tactic file picker on macOS no longer stalls probing directories first; model fitting, board queries, squad views, and UI rendering do less repeat work and fewer layout reflows; and splitting out lazy AI chunks plus removing runtime schema overhead shrank the main bundle by 224 kB raw and the worker bundle by 91 kB raw. </p></li>
+<li><p><strong>Present player card capture and range-width clarity.</strong> In Present mode on a player report, a <strong>Player card</strong> toggle switches to a clean card with zero navigation chrome for screenshots (Exit on Escape or click outside), and empty-board recovery no longer shows duplicate scope-widening buttons. Reports now also show the league-gap-only season-score band beside the full range and label saturated ranges explicitly as outside observed peers. </p></li>
+<li><p><strong>Desktop security hardening.</strong> Bounded helper reply reading and call queues, tightened external URL scheme checks (<code>http</code>, <code>https</code>, <code>mailto</code>), enforced upfront size limits on Node save/shortlist/tactic reads, and hardened update-state recovery and version-list format/signature checks. </p></li>
+<li><p><strong>Layout polish and tabbed Settings.</strong> Cleaned up spacing, controls and notices across pages, and grouped Settings into focused sections (<strong>AI</strong>, <strong>Display &amp; keys</strong>, <strong>Game &amp; updates</strong>, and <strong>Data &amp; about</strong>). </p></li>
+</ul>
+<h3 id="checksums">Checksums</h3>
+<p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
+<thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td>Scorebook-0.1.1-macos-arm64.dmg</td><td><code>c12df386330e0dba3284024b2c3fab8a698f062ce1518789a9707ba007dd5704</code></td></tr>
+<tr><td>Scorebook_0.1.1_x64-setup.exe</td><td><code>4cc9f1ea13867eeb0cc15b1886b86486f8bbbd98e42079ad457a9d1580a78c4b</code></td></tr>
+</tbody></table></div>
 <h2 id="010---2026-12-02">[0.1.0] - 2026-12-02</h2>
 <p>The first release of a rebuilt app for Football Manager 27. It replaces an earlier tool for FM26 and shares no stored data with it. The end-user licence in <code>LICENSE</code> is free for personal, non-commercial use. Other uses need a separate licence. The first release carries a new app identifier, <code>io.github.jtstothard.scorebook</code>, and on its first launch copies the settings of an earlier test build, if one was installed, from the old identifier's folders (see <a href="privacy-and-safety.html#where-everything-is-kept">privacy and safety</a>).</p>
 <h3 id="what-you-get">What you get</h3>
@@ -70,7 +107,7 @@
 <li>Windows testing confirmed keyboard zoom and sideways reflow at 400%. Where the first player sits at 200% on the release installers has not yet been tested. </li>
 <li>The scoring method was tested on one career and one game version.</li>
 </ul>
-<h3 id="checksums">Checksums</h3>
+<h3 id="checksums-1">Checksums</h3>
 <p>These checksums identify the v0.1.0 installers built from <code>d58d43ad</code>, the build the About box names.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -83,7 +120,7 @@
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.1.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>Scorebook v0.1.1 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
 <p>No cookies, no tracking, no analytics. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
