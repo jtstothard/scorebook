@@ -29,11 +29,22 @@
 <div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system"><span class="os-switcher-label">Showing instructions for</span><div class="os-switcher-pills"><button type="button" data-os-pick="mac" aria-pressed="false">Mac</button><button type="button" data-os-pick="win" aria-pressed="false">Windows</button><button type="button" data-os-pick="all" aria-pressed="true">Both</button></div></div>
 
 <p>Notable changes to the app, for the people who use it. Dates are real-world dates. The format follows <a href="https://keepachangelog.com">Keep a Changelog</a>, and the app will follow semantic versioning from its first public release.</p>
-<h2 id="unreleased">[Unreleased]</h2>
-<p>Changes made after v0.1.1 is published will be listed here.</p>
+<h2 id="012---2026-12-05">[0.1.2] - 2026-12-05</h2>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A live reading after the summer could add a player's minutes from last season, at another club, to this season's.</strong> A read of the running game sees only the minutes a player has for their current club, so when a player moved club within a season, the app made the season up from an earlier reading taken before the move. After a summer move it did the same with a reading from before the summer, so the board and the player's report could show last season's minutes as this season's. It no longer adds a reading from before 1 July, or from before the month the app saw the division's season start again, to a reading after it. A move within a season is made up as before. In a league whose season runs inside one calendar year, a move read across 1 July is now shown with the new club's minutes only. How many standings this changes in a career book that already has such readings is <strong>not yet proven</strong>; nothing stored changes, and a career shows the corrected figures when it is opened. </li>
+</ul>
+<h3 id="checksums">Checksums</h3>
+<p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
+<thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td>Scorebook-0.1.2-macos-arm64.dmg</td><td><code>b901572217b1a138c07ec00e6212e8bc9096dadbe977d6812febeaa500b16437</code></td></tr>
+<tr><td>Scorebook_0.1.2_x64-setup.exe</td><td><code>7d3f61b4c872bdb55d41f4b4d527501aa0196de6bfb093e724c34bfde6e2f7e6</code></td></tr>
+</tbody></table></div>
 <h2 id="011---2026-12-05">[0.1.1] - 2026-12-05</h2>
 <p>Follow-up release focused on keeping up with a running game, four more languages, navigation, squad planning, AI chat, wide-midfielder roles, and speed.</p>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-1">Fixed</h3>
 <ul>
 <li data-for-os="mac"><strong>On a Mac, the app kept hold of every reading it took.</strong> While it kept up with the game, each reading stayed in memory until you quit, so a long session could fill it. Before the fix, one test career grew from 640 MB after the first reading to 1,311 MB after the fifth. It now stays between 427 and 466 MB over eight. If your Mac slowed down or crashed while Scorebook was keeping up, this may have been why, but that is <strong>not yet proven</strong>. The Windows app uses a different web engine, and tests of that engine did not show the fault. The installed Windows app has not yet been measured. </li>
 <li><strong>Less waiting after a live reading.</strong> Each reading does less repeat work before it is saved, and opening a player's history no longer holds up the rest of the app. With Football Manager in front, a Mac gives the game most of the processor: in one test the same reading took about 3 seconds with Scorebook in front and 44 to 59 seconds with the game in front. </li>
@@ -59,7 +70,7 @@
 <li><p><strong>Desktop security hardening.</strong> Bounded helper reply reading and call queues, tightened external URL scheme checks (<code>http</code>, <code>https</code>, <code>mailto</code>), enforced upfront size limits on Node save/shortlist/tactic reads, and hardened update-state recovery and version-list format/signature checks. </p></li>
 <li><p><strong>Layout polish and tabbed Settings.</strong> Cleaned up spacing, controls and notices across pages, and grouped Settings into focused sections (<strong>AI</strong>, <strong>Display &amp; keys</strong>, <strong>Game &amp; updates</strong>, and <strong>Data &amp; about</strong>). </p></li>
 </ul>
-<h3 id="checksums">Checksums</h3>
+<h3 id="checksums-1">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -107,7 +118,7 @@
 <li>Windows testing confirmed keyboard zoom and sideways reflow at 400%. Where the first player sits at 200% on the release installers has not yet been tested. </li>
 <li>The scoring method was tested on one career and one game version.</li>
 </ul>
-<h3 id="checksums-1">Checksums</h3>
+<h3 id="checksums-2">Checksums</h3>
 <p>These checksums identify the v0.1.0 installers built from <code>d58d43ad</code>, the build the About box names.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -120,7 +131,7 @@
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.1.1 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>Scorebook v0.1.2 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
 <p>No cookies, no tracking, no analytics. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>

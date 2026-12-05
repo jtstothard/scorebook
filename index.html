@@ -28,7 +28,7 @@
   <h1 id="intro-title">Find players standing out a level below your club.</h1>
   <p class="lead">Scorebook is a desktop scouting app for Football Manager 27 on Apple Silicon Macs and 64-bit Windows. It compares players on season match statistics alone and freezes shortlisted reports so you can check how they held up a season later.</p>
   <p class="actions">
-    <a class="button" href="#download"><span>Download v0.1.1<span class="hero-os-tag" data-for-os="mac"> for Mac</span><span class="hero-os-tag" data-for-os="win"> for Windows</span></span></a>
+    <a class="button" href="#download"><span>Download v0.1.2<span class="hero-os-tag" data-for-os="mac"> for Mac</span><span class="hero-os-tag" data-for-os="win"> for Windows</span></span></a>
     <a class="button button-quiet" href="user-guide.html">User guide</a>
     <a class="button button-quiet" href="https://discord.gg/z4sQn9rGYM">Discord</a>
   </p>
@@ -111,14 +111,14 @@
   <h2 id="limits-title">What it will not do</h2>
   <ul class="plain-list">
     <li>It never reads hidden ratings, so use it to decide who to scout in-game rather than as a blind buy list.</li>
-    <li>v0.1.1 builds are unsigned, so macOS and Windows show a security prompt on first launch (<a href="#first-launch">steps below</a>).</li>
+    <li>v0.1.2 builds are unsigned, so macOS and Windows show a security prompt on first launch (<a href="#first-launch">steps below</a>).</li>
     <li>Built and tested against Steam builds 27.1.0 and 27.1.1. See <a href="install.html#what-is-not-yet-proven">known gaps</a> for what has not been tested yet.</li>
   </ul>
 </section>
 
 <section id="download" aria-labelledby="download-title">
   <h2 id="download-title">Download</h2>
-  <p>Version 0.1.1, built from commit <code>5f8fc6152523</code> · <a href="changelog.html">Changelog</a> · Downloads open the latest GitHub release. Intel Macs and Windows on Arm are not supported.</p>
+  <p>Version 0.1.2, built from commit <code>15f7d7636870</code> · <a href="changelog.html">Changelog</a> · Downloads open the latest GitHub release. Intel Macs and Windows on Arm are not supported.</p>
   <div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system">
     <span class="os-switcher-label">Showing instructions for</span>
     <div class="os-switcher-pills">
@@ -132,20 +132,20 @@
       <h3>Mac</h3>
       <p>Apple Silicon (M1 or later)</p>
       <p><a class="button" href="https://github.com/jtstothard/scorebook/releases/latest">Download for Mac</a></p>
-      <p class="small">Scorebook-0.1.1-macos-arm64.dmg (34.8 MB)</p>
-      <p class="small">SHA-256:<br><code class="checksum">c12df386330e0dba3284024b2c3fab8a698f062ce1518789a9707ba007dd5704</code></p>
+      <p class="small">Scorebook-0.1.2-macos-arm64.dmg (34.8 MB)</p>
+      <p class="small">SHA-256:<br><code class="checksum">b901572217b1a138c07ec00e6212e8bc9096dadbe977d6812febeaa500b16437</code></p>
     </div>
     <div class="download" data-for-os="win">
       <h3>Windows</h3>
       <p>64-bit Windows 10 or 11 (Intel or AMD)</p>
       <p><a class="button" href="https://github.com/jtstothard/scorebook/releases/latest">Download for Windows</a></p>
-      <p class="small">Scorebook_0.1.1_x64-setup.exe (30.6 MB)</p>
-      <p class="small">SHA-256:<br><code class="checksum">4cc9f1ea13867eeb0cc15b1886b86486f8bbbd98e42079ad457a9d1580a78c4b</code></p>
+      <p class="small">Scorebook_0.1.2_x64-setup.exe (30.6 MB)</p>
+      <p class="small">SHA-256:<br><code class="checksum">7d3f61b4c872bdb55d41f4b4d527501aa0196de6bfb093e724c34bfde6e2f7e6</code></p>
     </div>
   </div>
 
-  <h3 id="first-launch">First launch (unsigned v0.1.1 builds)</h3>
-  <p>v0.1.1 does not carry an Apple Developer ID or Windows signing certificate, so your OS will warn you the first time you open it.</p>
+  <h3 id="first-launch">First launch (unsigned v0.1.2 builds)</h3>
+  <p>v0.1.2 does not carry an Apple Developer ID or Windows signing certificate, so your OS will warn you the first time you open it.</p>
   <ul>
     <li data-for-os="mac"><strong>Mac:</strong> Drag Scorebook to Applications and open it. When macOS says "Scorebook" Not Opened, click <strong>Done</strong> (not Move to Bin), open <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> beside Scorebook, and confirm.</li>
     <li data-for-os="win"><strong>Windows:</strong> Run the installer. If <strong>Open File - Security Warning</strong> appears, click <strong>Run</strong>. If SmartScreen shows <strong>Windows protected your PC</strong>, click <strong>More info</strong> then <strong>Run anyway</strong>. Installs for your account only, no admin password needed.</li>
@@ -156,11 +156,11 @@
   <p>Compare the SHA-256 checksum against the value above (every character should match):</p>
   <div data-for-os="mac">
     <p class="small">Mac (Terminal):</p>
-    <pre tabindex="0"><code>shasum -a 256 ~/Downloads/Scorebook-0.1.1-macos-arm64.dmg</code></pre>
+    <pre tabindex="0"><code>shasum -a 256 ~/Downloads/Scorebook-0.1.2-macos-arm64.dmg</code></pre>
   </div>
   <div data-for-os="win">
     <p class="small">Windows (PowerShell):</p>
-    <pre tabindex="0"><code>Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\Scorebook_0.1.1_x64-setup.exe"</code></pre>
+    <pre tabindex="0"><code>Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\Scorebook_0.1.2_x64-setup.exe"</code></pre>
   </div>
 </section>
 
@@ -192,7 +192,7 @@
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.1.1 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>Scorebook v0.1.2 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
 <p>No cookies, no tracking, no analytics. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
