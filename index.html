@@ -25,10 +25,10 @@
 </header>
 <main id="content" tabindex="-1">
 <section class="intro" aria-labelledby="intro-title">
-  <h1 id="intro-title">Find players standing out a level below your club.</h1>
-  <p class="lead">Scorebook is a desktop scouting app for Football Manager 27 on Apple Silicon Macs and 64-bit Windows. It compares players on season match statistics alone and freezes shortlisted reports so you can check how they held up a season later.</p>
+  <h1 id="intro-title">Find the players having a good season a division below you.</h1>
+  <p class="lead">Scorebook is a desktop scouting app for Football Manager 27 on Apple Silicon Macs and 64-bit Windows. It ranks players by what they have done in the league this season, then keeps a copy of each report you shortlist so you can see, a season on, whether you were right about them.</p>
   <p class="actions">
-    <a class="button" href="#download"><span>Download v0.2.0<span class="hero-os-tag" data-for-os="mac"> for Mac</span><span class="hero-os-tag" data-for-os="win"> for Windows</span></span></a>
+    <a class="button" href="#download"><span>Download v0.3.0<span class="hero-os-tag" data-for-os="mac"> for Mac</span><span class="hero-os-tag" data-for-os="win"> for Windows</span></span></a>
     <a class="button button-quiet" href="user-guide.html">User guide</a>
     <a class="button button-quiet" href="https://discord.gg/z4sQn9rGYM">Discord</a>
   </p>
@@ -52,7 +52,8 @@
     </div>
     <div class="point">
       <h3>Measured against the same position and division</h3>
-      <p>Every position (goalkeepers included) is compared against regulars playing the same position in the same league: "3rd of 123 centre-backs, from 3,144 minutes". Every stat and weight is visible and editable, including FM27's own in-possession and out-of-possession roles (which weight each player's season score without hiding anyone) and an editable division ladder recalculated fresh from player values on each reading. Cross-league estimates are shown as a what-if range, not odds.</p>
+      <p>Every position, goalkeepers included, is compared against the regulars in the same position in the same league: "3rd of 123 centre-backs, from 3,144 minutes". Every stat and every weight behind that figure is on screen and yours to change. FM27's own in-possession and out-of-possession roles count too: they weight a player's season score without hiding anyone from the board.</p>
+      <p>The division ladder is recalculated from player values on each reading, and you can edit it. A comparison across leagues is shown as a what-if range, not odds.</p>
     </div>
     <div class="point">
       <h3>Kept reports you can judge later</h3>
@@ -60,7 +61,7 @@
     </div>
     <div class="point">
       <h3>Match stats only, on your machine</h3>
-      <p>It never decodes, stores or shows current ability, potential or attributes, and automated tests fail if it ever does. No account, no tracking. Optional AI stays off until you switch it on in Settings, opens as a popover chat with your choice of scout voice, asks before sending player figures or applying changes, and supports Undo.</p>
+      <p>It never decodes, stores or shows current ability, potential or attributes, and automated tests fail if it ever does. No account. Usage and problem reports are off until you choose what to share the first time the app opens. Optional AI stays off until you switch it on in Settings, opens as a popover chat with your choice of scout voice, asks before sending player figures or applying changes, and supports Undo.</p>
     </div>
   </div>
 </section>
@@ -110,15 +111,15 @@
 <section aria-labelledby="limits-title">
   <h2 id="limits-title">What it will not do</h2>
   <ul class="plain-list">
-    <li>It never reads hidden ratings, so use it to decide who to scout in-game rather than as a blind buy list.</li>
-    <li>v0.2.0 builds are unsigned, so macOS and Windows show a security prompt on first launch (<a href="#first-launch">steps below</a>).</li>
+    <li>It never reads hidden ratings, so treat it as a way to decide who to scout in-game, and scout them before you bid.</li>
+    <li>v0.3.0 builds are unsigned, so macOS and Windows show a security prompt on first launch (<a href="#first-launch">steps below</a>).</li>
     <li>Built and tested against Steam builds 27.1.0 and 27.1.1. See <a href="install.html#what-is-not-yet-proven">known gaps</a> for what has not been tested yet.</li>
   </ul>
 </section>
 
 <section id="download" aria-labelledby="download-title">
   <h2 id="download-title">Download</h2>
-  <p>Version 0.2.0, built from commit <code>f4f8d232af1b</code> · <a href="changelog.html">Changelog</a> · Downloads open the latest GitHub release. Intel Macs and Windows on Arm are not supported.</p>
+  <p>Version 0.3.0, built from commit <code>7cfc4c02da6f</code> · <a href="changelog.html">Changelog</a> · Downloads open the latest GitHub release. Intel Macs and Windows on Arm are not supported.</p>
   <div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system">
     <span class="os-switcher-label">Showing instructions for</span>
     <div class="os-switcher-pills">
@@ -132,20 +133,20 @@
       <h3>Mac</h3>
       <p>Apple Silicon (M1 or later)</p>
       <p><a class="button" href="https://github.com/jtstothard/scorebook/releases/latest">Download for Mac</a></p>
-      <p class="small">Scorebook-0.2.0-macos-arm64.dmg (35.4 MB)</p>
-      <p class="small">SHA-256:<br><code class="checksum">090fd0aca7b4d162d228e168d03728bf946e84a5f45a5cc6eb742ca91ab2dfa5</code></p>
+      <p class="small">Scorebook-0.3.0-macos-arm64.dmg (35.4 MB)</p>
+      <p class="small">SHA-256:<br><code class="checksum">c8b746557c470615445455ed2a7f9802744462de5c04393b971694a4df13971f</code></p>
     </div>
     <div class="download" data-for-os="win">
       <h3>Windows</h3>
       <p>64-bit Windows 10 or 11 (Intel or AMD)</p>
       <p><a class="button" href="https://github.com/jtstothard/scorebook/releases/latest">Download for Windows</a></p>
-      <p class="small">Scorebook_0.2.0_x64-setup.exe (31.4 MB)</p>
-      <p class="small">SHA-256:<br><code class="checksum">911fd3c583f524c4e0b0045411ac7f809afef41fbeac0ae2f8ee41edea971d1c</code></p>
+      <p class="small">Scorebook_0.3.0_x64-setup.exe (31.4 MB)</p>
+      <p class="small">SHA-256:<br><code class="checksum">11440b6ac612093da243607aa4fd74ed055618141fccf92c5efa2bfc3440befc</code></p>
     </div>
   </div>
 
-  <h3 id="first-launch">First launch (unsigned v0.2.0 builds)</h3>
-  <p>v0.2.0 does not carry an Apple Developer ID or Windows signing certificate, so your OS will warn you the first time you open it.</p>
+  <h3 id="first-launch">First launch (unsigned v0.3.0 builds)</h3>
+  <p>v0.3.0 does not carry an Apple Developer ID or Windows signing certificate, so your OS will warn you the first time you open it.</p>
   <ul>
     <li data-for-os="mac"><strong>Mac:</strong> Drag Scorebook to Applications and open it. When macOS says "Scorebook" Not Opened, click <strong>Done</strong> (not Move to Bin), open <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> beside Scorebook, and confirm.</li>
     <li data-for-os="win"><strong>Windows:</strong> Run the installer. If <strong>Open File - Security Warning</strong> appears, click <strong>Run</strong>. If SmartScreen shows <strong>Windows protected your PC</strong>, click <strong>More info</strong> then <strong>Run anyway</strong>. Installs for your account only, no admin password needed.</li>
@@ -156,11 +157,11 @@
   <p>Compare the SHA-256 checksum against the value above (every character should match):</p>
   <div data-for-os="mac">
     <p class="small">Mac (Terminal):</p>
-    <pre tabindex="0"><code>shasum -a 256 ~/Downloads/Scorebook-0.2.0-macos-arm64.dmg</code></pre>
+    <pre tabindex="0"><code>shasum -a 256 ~/Downloads/Scorebook-0.3.0-macos-arm64.dmg</code></pre>
   </div>
   <div data-for-os="win">
     <p class="small">Windows (PowerShell):</p>
-    <pre tabindex="0"><code>Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\Scorebook_0.2.0_x64-setup.exe"</code></pre>
+    <pre tabindex="0"><code>Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\Scorebook_0.3.0_x64-setup.exe"</code></pre>
   </div>
 </section>
 
@@ -181,7 +182,7 @@
 
 <section id="support" class="support-band" aria-labelledby="support-title">
   <h2 id="support-title">Support Scorebook</h2>
-  <p>Donations on Ko-fi go towards Apple Developer and Windows code-signing certificates first, towards signing future builds so they can open without OS security warnings. Supporters who link Discord get the Supporter role automatically.</p>
+  <p>Donations on Ko-fi pay first for the Apple Developer and Windows code-signing certificates, so future builds can open without an OS security warning. Supporters who link Discord get the Supporter role automatically.</p>
   <p class="actions">
     <a class="button button-tape" href="https://ko-fi.com/trshpotato">Support on Ko-fi</a>
     <a class="button button-quiet" href="https://discord.gg/z4sQn9rGYM">Join Discord</a>
@@ -192,8 +193,8 @@
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.2.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
-<p>No cookies, no tracking, no analytics. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
+<p>Scorebook v0.3.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>This site sets no cookies and loads nothing from another host. The app's usage and problem reports are your choice: see <a href="privacy-and-safety.html#usage-and-problem-reports">Privacy and safety</a>. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
 </html>

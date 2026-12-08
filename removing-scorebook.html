@@ -38,7 +38,7 @@
 <ul>
 <li>the app's folder, <code>%LOCALAPPDATA%\Scorebook</code>, and its programs,</li>
 <li>the Start menu shortcut and any desktop shortcut created by the installer,</li>
-<li>the entry in the list of installed apps and the installer’s registry key.</li>
+<li>the entry in the list of installed apps and the installer's registry key.</li>
 </ul>
 <p>It keeps your settings, logs, web view cache and career book.</p>
 <p><strong>With the tick</strong>, it also removes:</p>
@@ -53,7 +53,7 @@
 
 </div><div class="os-section" data-for-os="mac">
 <h2 id="macos">macOS</h2>
-<p>There is no uninstaller on a Mac. Dragging the app to the Bin removes only the app. To remove everything, delete each item below. Folders under <code>~/Library</code> are hidden by default: in the Finder choose <strong>Go → Go to Folder…</strong> and paste the path.</p>
+<p>There is no uninstaller on a Mac. Dragging the app to the Bin removes only the app. To remove everything, delete each item below. Folders under <code>~/Library</code> are hidden by default: in the Finder choose <strong>Go &gt; Go to Folder…</strong> and paste the path.</p>
 <p><strong>The app</strong></p>
 <ul>
 <li><code>/Applications/Scorebook.app</code> (or wherever you put it). Drag it to the Bin.</li>
@@ -77,7 +77,9 @@
 </ul>
 <p><strong>Temporary files</strong></p>
 <ul>
-<li data-for-os="mac">On a Mac, <code>si.sock</code> inside the app's settings folder (<code>~/Library/Application Support/io.github.jtstothard.scorebook</code>) exists only while the app runs and is removed when it quits. Beside it is <code>si.lock</code>, an empty file that the app keeps for the first launch to hold while it runs, so that two launches at the same moment cannot both become the first. The app never deletes <code>si.lock</code>, so it stays after you quit, and it is not a folder. It holds no information. Deleting the settings folder removes both with the rest. If the path to that folder is very long (100 characters or more), the app keeps the two files in a folder named <code>si-</code> and a short code inside your temporary folder instead (<code>$TMPDIR</code>); macOS clears it in time, and you can delete it. Earlier builds kept the socket at <code>/tmp/io_github_jtstothard_scorebook_si.sock</code>, which is gone at the next restart. On Windows the single-instance check is a named mutex and leaves nothing.</li>
+<li data-for-os="mac">On a Mac, <code>si.sock</code> inside the app's settings folder (<code>~/Library/Application Support/io.github.jtstothard.scorebook</code>) exists only while the app runs, and the app removes it when it quits. Beside it sits <code>si.lock</code>, an empty file that the first launch holds while it runs, so that two launches at the same moment cannot both become the first. The app never deletes <code>si.lock</code>, so it stays after you quit. It is a file, not a folder, and it holds no information; deleting the settings folder removes both it and the socket.</li>
+<li data-for-os="mac">On a Mac, if the path to that folder is very long (100 characters or more), the app keeps the two files in a folder named <code>si-</code> and a short code inside your temporary folder instead (<code>$TMPDIR</code>). macOS clears the <code>si-</code> folder in time, and you can delete it yourself. Earlier builds kept the socket at <code>/tmp/io_github_jtstothard_scorebook_si.sock</code>, which is gone at the next restart.</li>
+<li>On Windows the single-instance check is a named mutex and leaves nothing.</li>
 <li>A folder named <code>scorebook-loader-…</code> in your temporary folder exists while a game started from Scorebook runs. Scorebook sweeps old ones when it next starts a game, and macOS clears the temporary folder itself.</li>
 <li>Empty folders can remain under <code>$TMPDIR/&lt;identifier&gt;/WebKit/...</code>. macOS clears them itself.</li>
 </ul>
@@ -97,7 +99,7 @@
 <p>The default way of reading the running game, the read-only library loaded into Steam's own game, installs nothing outside the app. There is nothing extra to remove for it.</p>
 <p>These steps passed on an installed Mac test build, which uses an identifier of its own. Empty temporary WebKit folders remained, and the career-book backup was byte-identical. The same walkthrough with the release build has not yet been done.</p>
 <h3 id="if-you-used-an-earlier-test-build">If you used an earlier test build</h3>
-<p>A build from before the first release kept its files under another identifier, <code>dev.scorebook.placeholder</code>. When you first opened this app it copied your settings from there and left the earlier files in place, so they are still on the disk, and removing Scorebook as above does not touch them. Delete them if you want them gone (the career book is not among them: it is <code>Documents/Scorebook</code> for both).</p>
+<p>A build from before the first release kept its files under another identifier, <code>dev.scorebook.placeholder</code>. When you first opened this app, it copied your settings from there and left the earlier files where they were, so they are still on the disk. Removing Scorebook as above does not touch them. Delete them if you want them gone; the career book is not among them, since it is <code>Documents/Scorebook</code> for both.</p>
 <div class="os-section" data-for-os="mac">
 <p>On a Mac:</p>
 <pre tabindex="0"><code data-lang="sh">rm -rf ~/Library/Application\ Support/dev.scorebook.placeholder \
@@ -113,8 +115,8 @@ security delete-generic-password -s io.scorebook.question-box</code></pre>
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.2.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
-<p>No cookies, no tracking, no analytics. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
+<p>Scorebook v0.3.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>This site sets no cookies and loads nothing from another host. The app's usage and problem reports are your choice: see <a href="privacy-and-safety.html#usage-and-problem-reports">Privacy and safety</a>. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
 </html>

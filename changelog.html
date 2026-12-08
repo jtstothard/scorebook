@@ -27,15 +27,48 @@
 <article class="doc">
 <h1 id="changelog">Changelog</h1>
 <div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system"><span class="os-switcher-label">Showing instructions for</span><div class="os-switcher-pills"><button type="button" data-os-pick="mac" aria-pressed="false">Mac</button><button type="button" data-os-pick="win" aria-pressed="false">Windows</button><button type="button" data-os-pick="all" aria-pressed="true">Both</button></div></div>
-<nav class="contents" aria-label="On this page"><h2 class="contents-title">On this page</h2><ol><li><a href="#020---2026-12-06">[0.2.0] - 2026-12-06</a></li><li><a href="#012---2026-12-05">[0.1.2] - 2026-12-05</a></li><li><a href="#011---2026-12-05">[0.1.1] - 2026-12-05</a></li><li><a href="#010---2026-12-02">[0.1.0] - 2026-12-02</a></li></ol></nav>
+<nav class="contents" aria-label="On this page"><h2 class="contents-title">On this page</h2><ol><li><a href="#030---2026-12-08">[0.3.0] - 2026-12-08</a></li><li><a href="#020---2026-12-06">[0.2.0] - 2026-12-06</a></li><li><a href="#012---2026-12-05">[0.1.2] - 2026-12-05</a></li><li><a href="#011---2026-12-05">[0.1.1] - 2026-12-05</a></li><li><a href="#010---2026-12-02">[0.1.0] - 2026-12-02</a></li></ol></nav>
 <p>Notable changes to the app, for the people who use it. Dates are real-world dates. The format follows <a href="https://keepachangelog.com">Keep a Changelog</a>, and the app will follow semantic versioning from its first public release.</p>
+<h2 id="030---2026-12-08">[0.3.0] - 2026-12-08</h2>
+<p>Adds opt-in usage facts and problem reports (you choose per kind on first load, and nothing is sent before you answer), loads interface text used only on secondary screens when those screens open, and fixes eight interface and AI faults. If you already have 0.2.0, open <strong>Settings → Game &amp; updates</strong> and press <strong>Download and install</strong>. On 0.1.0 to 0.1.2, install 0.3.0 by hand once over your existing copy.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><p><strong>Usage facts and problem reports, chosen per kind on first load.</strong> The first time it opens, the app asks what it may share using three equal buttons: <strong>Share all three</strong>, <strong>Choose</strong>, or <strong>Don't share</strong>. Before you pick, it explains what each kind contains, where reports go, and what is never sent. Closing the screen counts as <strong>Don't share</strong>, and nothing is sent before you answer.</p>
+<p><strong>Choose</strong> shows three switches, all off, each with an example of what it sends. Any switch toggled there stays a draft until you press <strong>Use these choices</strong>:</p>
+<ul>
+<li><strong>Problem reports:</strong> failed readings, Problem messages, and uncaught errors, with error code and source location only, never a file path or message text.</li>
+<li><strong>Usage:</strong> screens opened, features used, reading duration bands, and which settings changed, never what they were changed to.</li>
+<li><strong>Count me as a user:</strong> a random install ID created once after you opt in, and deleted from settings when you turn the switch off.</li>
+</ul>
+<p><strong>Settings → Privacy</strong> has the same three switches, the install ID with a Copy button, and <strong>What was sent</strong> (the last 200 events exactly as they left, refreshed every few seconds while the tab is open, never while the Clear dialog is showing). <strong>Clear what was sent</strong> deletes that local list; if the list holds the last copy of one or more IDs, it asks first and lists each ID so you can copy it.</p>
+<p>Reports leave from the app's shell, one batch a minute, to <code>ingest.getscorebook.app</code>, a Cloudflare Worker that rate-limits by IP, strips your address before forwarding to PostHog, and holds the project key so the app never carries one. The page itself makes no request. Only event and property names on one closed list can be sent, checked by the page, the shell, and the Worker. Mac and Windows test builds have been walked and traced through the live Worker to PostHog with no IP address stored; the release binaries have <strong>not yet been walked</strong>, and the analytics wording in Spanish, Brazilian Portuguese, Turkish, and Ukrainian has <strong>not yet been checked by native speakers</strong>. </p></li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Smaller first-screen download.</strong> Interface text used only on secondary screens now loads with those screens, cutting the first-screen script from 419.5 KB to 388.9 KB gzipped. Time to the first board did not change noticeably in local benchmarks. </li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Stopping an AI request while it is being built.</strong> Pressing Stop before the request leaves now settles as stopped straight away instead of leaving &quot;working&quot; on screen, and sends nothing. Checked by unit tests; <strong>not yet proven</strong> against a live AI provider. </li>
+<li><strong>First AI request on a fresh page and four walk fixes.</strong> The first AI request on a fresh page no longer drops before it runs. Four other interface faults from the browser walk are also fixed: Present mode keeps all board rows under Any style, Compare and loading-board skeletons hold steady spacing (including the four-player full-set line), the newer-app notice's <strong>in Settings</strong> link has a larger click target, and clicks no longer pass through the order switch to the list behind it. </li>
+<li><strong>Top bar reading date at 200% zoom with Present mode on.</strong> The bar brings back Settings and the app name only once the full reading date fits beside them, so the date is not cut short. Checked in the browser walk on macOS; Windows font sizes and other languages are <strong>not yet proven</strong>. </li>
+<li><strong>Pressing Look now twice in a row</strong> while a version-file look is already open now reports that it looked a moment ago instead of starting a second look. </li>
+</ul>
+<h3 id="checksums">Checksums</h3>
+<p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
+<thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td>Scorebook-0.3.0-macos-arm64.dmg</td><td><code>c8b746557c470615445455ed2a7f9802744462de5c04393b971694a4df13971f</code></td></tr>
+<tr><td>Scorebook_0.3.0_x64-setup.exe</td><td><code>11440b6ac612093da243607aa4fd74ed055618141fccf92c5efa2bfc3440befc</code></td></tr>
+</tbody></table></div>
 <h2 id="020---2026-12-06">[0.2.0] - 2026-12-06</h2>
 <p>The first version that can update itself from inside the app. Copies of 0.1.0, 0.1.1 and 0.1.2 can't, so install 0.2.0 by hand once, over the copy you have; later versions install from Settings. This version also fixes three faults: &quot;Read the save again&quot; now finds a save kept outside the saves folder after a restart, live readings on a long career wait less, and in a league that plays within one calendar year, a mid-season move keeps both clubs' minutes again once the app is sure when the season starts.</p>
-<h3 id="added">Added</h3>
+<h3 id="added-1">Added</h3>
 <ul>
 <li><strong>The app can update itself.</strong> When a newer Scorebook is out, a toast says &quot;Scorebook 0.2.1 is out.&quot; once for that version and links to Settings. There, <strong>Download and install</strong> fetches the update, checks its signature and installs it. On a Mac, <strong>Restart to finish</strong> then reopens the app; on Windows, the installer runs for your account and restarts it. Nothing is fetched until you press the button, and <strong>Open the download page</strong> is still there. Copies already installed (0.1.0 to 0.1.2) can't update themselves. <strong>Not yet proven:</strong> that the updated app opens without a new Gatekeeper or SmartScreen warning on these unsigned builds, and, on a Mac, that VoiceOver can read the window between the install and <strong>Restart to finish</strong>. </li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-1">Fixed</h3>
 <ul>
 <li><p><strong>&quot;Read the save again&quot; no longer says a save has gone when it hasn't.</strong> If you read a career from a save kept outside the game's saves folder (chosen with the file picker), the app said the save was &quot;no longer where it was&quot; after a restart, even though the file hadn't moved. Now, once a save's reading is kept (new, or already in your career book), the app remembers where the save is if it's inside your home folder, and finds it again after a restart. The save is also listed with your other saves from then on. A career read by 0.1.2 gets this once you choose its save again. Up to 16 saves are remembered. A save is forgotten when its file is gone or its career is removed. Saves on another drive or a network share aren't remembered. If a save can't be found, the app says so and offers <strong>Choose the save</strong>. Checked by the app shell's own tests; <strong>not yet tested on the installed app</strong> on either system. </p></li>
 <li><p><strong>Less waiting after a live reading on a long career, and less held in memory between readings.</strong> When reading the running game, the app keeps a note between readings of players who moved club and the minutes they played before, so a new reading doesn't have to go back through every earlier one. That note had outgrown its limit (12,288 earlier rows with their statistics; on one long career it reached 21,696) and didn't always keep the rows the next reading needed, so readings still went back through dozens of earlier ones. It now stays within the limit and keeps the rows the latest reading added first, since those are the ones the next reading needs. It also drops rows from before a division's new season, which no later reading can use. On a test career built to look like a long one, each reading went back through 1 to 3 earlier readings instead of 2 to 9, and carried the same rows. <strong>Not yet proven</strong> on your own career. Whether the limit should be higher is still to be decided: on that long career, keeping 18,834 rows took 42 MB more memory than keeping none. </p></li>
@@ -45,7 +78,7 @@
 <p>Where 1 July is dropped, a few joins can still be wrong. A live reading taken between the real season start and the first of that month can carry a row from up to 43 days before the start (0.1.2 can too). If the season starts later than in the years the book saw, such a row joins the rest of that season, where 0.1.2 would have refused it. If it starts earlier, the app refuses joins in the 14 days before each cut-off, so a start up to 14 days early can't pull last season back in; anything earlier is caught only if the standings halve. And if the standings halve for some other reason in the same month two years running, the app can mistake it for a season start, leaving the real one unguarded so that last season's minutes join this season's. That is <strong>not yet proven to happen</strong>.</p>
 <p>What stays as in 0.1.2: in the first season the book reads a calendar-year league, mid-season moves across 1 July still show only the new club's minutes, and a league whose season start is seen between 1 April and 30 September never gets the join back. <strong>Not yet proven:</strong> that any of this changes a standing in such a league's book. No career in a league that plays within one calendar year has been read live. </p></li>
 </ul>
-<h3 id="checksums">Checksums</h3>
+<h3 id="checksums-1">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -54,11 +87,11 @@
 <tr><td>Scorebook_0.2.0_x64-setup.exe</td><td><code>911fd3c583f524c4e0b0045411ac7f809afef41fbeac0ae2f8ee41edea971d1c</code></td></tr>
 </tbody></table></div>
 <h2 id="012---2026-12-05">[0.1.2] - 2026-12-05</h2>
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 <ul>
 <li><strong>A live reading after the summer could add a player's minutes from last season, at another club, to this season's.</strong> A read of the running game sees only the minutes a player has for their current club, so when a player moved club within a season, the app made the season up from an earlier reading taken before the move. After a summer move it did the same with a reading from before the summer, so the board and the player's report could show last season's minutes as this season's. It no longer adds a reading from before 1 July, or from before the month the app saw the division's season start again, to a reading after it. A move within a season is made up as before. In a league whose season runs inside one calendar year, a move read across 1 July is now shown with the new club's minutes only. How many standings this changes in a career book that already has such readings is <strong>not yet proven</strong>; nothing stored changes, and a career shows the corrected figures when it is opened. </li>
 </ul>
-<h3 id="checksums-1">Checksums</h3>
+<h3 id="checksums-2">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -68,7 +101,7 @@
 </tbody></table></div>
 <h2 id="011---2026-12-05">[0.1.1] - 2026-12-05</h2>
 <p>Follow-up release focused on keeping up with a running game, four more languages, navigation, squad planning, AI chat, wide-midfielder roles, and speed.</p>
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 <ul>
 <li data-for-os="mac"><strong>On a Mac, the app kept hold of every reading it took.</strong> While it kept up with the game, each reading stayed in memory until you quit, so a long session could fill it. Before the fix, one test career grew from 640 MB after the first reading to 1,311 MB after the fifth. It now stays between 427 and 466 MB over eight. If your Mac slowed down or crashed while Scorebook was keeping up, this may have been why, but that is <strong>not yet proven</strong>. The Windows app uses a different web engine, and tests of that engine did not show the fault. The installed Windows app has not yet been measured. </li>
 <li><strong>Less waiting after a live reading.</strong> Each reading does less repeat work before it is saved, and opening a player's history no longer holds up the rest of the app. With Football Manager in front, a Mac gives the game most of the processor: in one test the same reading took about 3 seconds with Scorebook in front and 44 to 59 seconds with the game in front. </li>
@@ -94,7 +127,7 @@
 <li><p><strong>Desktop security hardening.</strong> Bounded helper reply reading and call queues, tightened external URL scheme checks (<code>http</code>, <code>https</code>, <code>mailto</code>), enforced upfront size limits on Node save/shortlist/tactic reads, and hardened update-state recovery and version-list format/signature checks. </p></li>
 <li><p><strong>Layout polish and tabbed Settings.</strong> Cleaned up spacing, controls and notices across pages, and grouped Settings into focused sections (<strong>AI</strong>, <strong>Display &amp; keys</strong>, <strong>Game &amp; updates</strong>, and <strong>Data &amp; about</strong>). </p></li>
 </ul>
-<h3 id="checksums-2">Checksums</h3>
+<h3 id="checksums-3">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -142,7 +175,7 @@
 <li>Windows testing confirmed keyboard zoom and sideways reflow at 400%. Where the first player sits at 200% on the release installers has not yet been tested. </li>
 <li>The scoring method was tested on one career and one game version.</li>
 </ul>
-<h3 id="checksums-3">Checksums</h3>
+<h3 id="checksums-4">Checksums</h3>
 <p>These checksums identify the v0.1.0 installers built from <code>d58d43ad</code>, the build the About box names.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -155,8 +188,8 @@
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.2.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
-<p>No cookies, no tracking, no analytics. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
+<p>Scorebook v0.3.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>This site sets no cookies and loads nothing from another host. The app's usage and problem reports are your choice: see <a href="privacy-and-safety.html#usage-and-problem-reports">Privacy and safety</a>. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
 </html>
