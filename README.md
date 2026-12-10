@@ -2,16 +2,20 @@
 
 Scorebook finds players worth scouting from your own Football Manager 27 career. It reads a save or the running game and compares each player's season with their peers. You can see each step under **How it scores**.
 
+It never decodes, stores or shows current ability (CA), potential ability (PA), attributes or personality, and never writes to the game or your save.
+
+It reads Football Manager 27 on Steam, builds 27.1.0, 27.1.1 and 27.2.0. What has not yet been tested is listed in the [install guide](https://getscorebook.app/install.html#what-is-not-yet-proven).
+
 ## Download and install
 
 Get the installer for macOS (Apple Silicon) or Windows (64-bit Intel or AMD) from [GitHub Releases](https://github.com/jtstothard/scorebook/releases/latest) or the [Scorebook website](https://getscorebook.app). Check the installer against the SHA-256 checksum on the release page.
 
-The launch builds are unsigned. Your computer may warn you the first time you open them.
+The installers are not code-signed. Your computer may warn you the first time you open them.
 
 - **macOS (Apple Silicon).** Open the disk image, drag Scorebook to Applications, and open it from there. If macOS blocks it, choose **Done**, then go to **System Settings → Privacy & Security** and choose **Open Anyway** for Scorebook. In the confirmation dialog, choose **Open Anyway** again, then authenticate with an administrator’s Touch ID or password.
 - **Windows.** Open the installer. If **Open File - Security Warning** appears, choose **Run** to continue. If SmartScreen shows **Windows protected your PC**, choose **More info**, then **Run anyway** if offered. Once installed, open Scorebook from the Start menu.
 
-**Updating.** From 0.2.0, Scorebook tells you when a newer version is out, and **Download and install** in **Settings → Game & updates** installs it. Versions 0.1.0 to 0.1.2 can't update themselves, so install 0.3.1 by hand once, over the copy you have. Your career book and settings are kept.
+**Updating.** From 0.2.0, Scorebook tells you when a newer version is out, and **Download and install** in **Settings → Game & updates** installs it (if no update is offered yet, press **Look now** there first). Versions 0.1.0 to 0.1.2 can't update themselves, so install 0.3.1 by hand once, over the copy you have. Your career book and settings are kept.
 
 ## Licence and support
 
