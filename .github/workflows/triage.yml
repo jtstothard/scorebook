@@ -21,7 +21,7 @@ jobs:
 
             const parseSection = (heading) => {
               const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-              const re = new RegExp(`### ${escaped}\s*\n+([\s\S]*?)(?=\n### |$)`, 'i');
+              const re = new RegExp(String.raw`### ${escaped}\s*\n+([\s\S]*?)(?=\n### |$)`, 'i');
               const m = body.match(re);
               if (!m) return '';
               const val = m[1].trim();
