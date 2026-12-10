@@ -12,12 +12,12 @@ Get the installer for macOS (Apple Silicon) or Windows (64-bit Intel or AMD) fro
 
 The installers are not code-signed. Your computer may warn you the first time you open them.
 
-Once, during an in-app update on Windows 11, Microsoft Defender flagged `scorebook.exe` (`Trojan:Win32/Bearfoos.A!ml`, a machine-learning verdict). A fresh install and a scan found nothing, and it has been reported to Microsoft as a false positive; Microsoft's review is pending. The [install guide](https://getscorebook.app/install.html) has the steps and the details.
+Microsoft Defender flags the previous version, 0.3.0, as `Trojan:Win32/Bearfoos.A!ml` (a machine-learning verdict), including during an in-app update from 0.3.0 to 0.3.1 on Windows 11. A fresh install of 0.3.1, and installing 0.3.1 over 0.3.0 from the website, raised nothing, and scans of 0.3.1 found nothing. I've reported it to Microsoft as a false positive, and its review is still pending. If you're on 0.3.0 on Windows, install 0.3.1 from the website rather than updating in the app. The [install guide](https://getscorebook.app/install.html) has the steps and the details.
 
 - **macOS (Apple Silicon).** Open the disk image, drag Scorebook to Applications, and open it from there. If macOS blocks it, choose **Done**, then go to **System Settings → Privacy & Security** and choose **Open Anyway** for Scorebook. In the confirmation dialog, choose **Open Anyway** again, then authenticate with an administrator’s Touch ID or password.
 - **Windows.** Open the installer. If **Open File - Security Warning** appears, choose **Run** to continue. If SmartScreen shows **Windows protected your PC**, choose **More info**, then **Run anyway** if offered. Once installed, open Scorebook from the Start menu.
 
-**Updating.** From 0.2.0, Scorebook tells you when a newer version is out, and **Download and install** in **Settings → Game & updates** installs it (if no update is offered yet, press **Look now** there first). Versions 0.1.0 to 0.1.2 can't update themselves, so install 0.3.1 by hand once, over the copy you have. Your career book and settings are kept.
+**Updating.** From 0.2.0, Scorebook tells you when a newer version is out, and **Download and install** in **Settings → Game & updates** installs it (if no update is offered yet, press **Look now** there first). On Windows, from 0.3.0, install 0.3.1 from the website instead (see above). Versions 0.1.0 to 0.1.2 can't update themselves, so install 0.3.1 by hand once, over the copy you have. Your career book and settings are kept.
 
 ## Licence and support
 
