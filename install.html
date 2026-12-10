@@ -40,14 +40,14 @@
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Download"><table>
 <thead><tr><th></th><th>File</th><th>Size</th><th>SHA-256 checksum</th></tr></thead>
 <tbody>
-<tr data-for-os="mac"><td><strong>Mac</strong> (Apple Silicon: M1 or later)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.3.0/Scorebook-0.3.0-macos-arm64.dmg">Scorebook-0.3.0-macos-arm64.dmg</a></td><td>35.4 MB</td><td><code>c8b746557c470615445455ed2a7f9802744462de5c04393b971694a4df13971f</code></td></tr>
-<tr data-for-os="win"><td><strong>Windows</strong> (64-bit Intel or AMD)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.3.0/Scorebook_0.3.0_x64-setup.exe">Scorebook_0.3.0_x64-setup.exe</a></td><td>31.4 MB</td><td><code>11440b6ac612093da243607aa4fd74ed055618141fccf92c5efa2bfc3440befc</code></td></tr>
+<tr data-for-os="mac"><td><strong>Mac</strong> (Apple Silicon: M1 or later)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.3.1/Scorebook-0.3.1-macos-arm64.dmg">Scorebook-0.3.1-macos-arm64.dmg</a></td><td>35.4 MB</td><td><code>5886b4608a7c381c4de6344c423c81b34518a2099ab1e37df5f4036eae5ae37d</code></td></tr>
+<tr data-for-os="win"><td><strong>Windows</strong> (64-bit Intel or AMD)</td><td><a href="https://github.com/jtstothard/scorebook/releases/download/v0.3.1/Scorebook_0.3.1_x64-setup.exe">Scorebook_0.3.1_x64-setup.exe</a></td><td>31.4 MB</td><td><code>8162cd815b59eea08e7b5ed303b33b894d060c41f35acebec32f1cc6f3777198</code></td></tr>
 </tbody></table></div>
 <p>Intel Macs and Windows on Arm are not supported.</p>
 <p>The sizes above are in MB (1,000,000 bytes).</p>
 <p>The installers are available from <a href="https://github.com/jtstothard/scorebook/releases/latest">GitHub Releases in jtstothard/scorebook</a>. The source code is private. Download them from that page and verify the checksum above.</p>
-<p>Version 0.3.0, released 8 December 2026, built from commit <code>7cfc4c02da6f</code>; the app's About box shows the same build. <a href="changelog.html">What changed</a>.</p>
-<p><strong>Updating from 0.2.0:</strong> open <strong>Settings → Game &amp; updates</strong> and press <strong>Download and install</strong>. <strong>Updating from 0.1.0, 0.1.1 or 0.1.2:</strong> download 0.3.0 from this page and install it over your existing copy once, because those versions cannot update themselves. Your career book and settings stay where they are either way.</p>
+<p>Version 0.3.1, released 10 December 2026, built from commit <code>050b4779df20</code>; the app's About box shows the same build. <a href="changelog.html">What changed</a>.</p>
+<p><strong>Updating from 0.2.0 or 0.3.0:</strong> open <strong>Settings → Game &amp; updates</strong> and press <strong>Download and install</strong>. <strong>Updating from 0.1.0, 0.1.1 or 0.1.2:</strong> download 0.3.1 from this page and install it over your existing copy once, because those versions cannot update themselves. Your career book and settings stay where they are either way.</p>
 <h2 id="what-it-does-on-your-computer">What it does on your computer</h2>
 <p>Scorebook uses its separate core process by default to read a save on your computer. The process uses only the information Scorebook already reads and sends nothing anywhere. If the process stops during a read, Scorebook tries its other save reader. To turn it off, set <code>&quot;core.process&quot;: &quot;off&quot;</code> in preferences.json and reopen Scorebook. The user guide lists the folder under Troubleshooting.</p>
 <p>The app's first screen says this before it reads anything. These are its own words:</p>
@@ -61,7 +61,7 @@
 <p>When a newer Scorebook is out, a notice and a toast tell you. Nothing else is fetched, and nothing is downloaded or installed, until you open <strong>Settings → Game &amp; updates</strong> with the update offered (one request for the update's size, or none if the manifest omits it) or press <strong>Download and install</strong>. That button makes three requests: the small manifest from <code>jtstothard.github.io</code>, then the update file from <code>github.com</code>, which redirects once to GitHub's release asset host (<code>release-assets.githubusercontent.com</code> or <code>objects.githubusercontent.com</code>).</p>
 <p>The version file sits at <code>https://jtstothard.github.io/scorebook-updates/v3/versions.json</code> on GitHub Pages. If that file is unusable, the app falls back once to <code>.../v2/versions.json</code>. It checks at start-up, when it meets an unsupported game version, and when you press <strong>Look now</strong>. The request carries no account, no cookie, and nothing about you, your career, or your computer. See <a href="privacy-and-safety.html#game-versions-the-version-file">game versions</a> for what is sent and what the host sees.</p></li>
 </ul>
-<p>The app ships with version list format 3, serial 10 (including the 27.1.1 live-reading parity fields on both platforms and marking 0.3.0 as newest). Automated tests check the exact request bytes. Earlier installed test builds on Windows and a Mac (26 November 2026) asked for format 2 and found serial 4 current; the same check on the serial 10 release packages is still to do. On Windows, the helper was the only process that looked up or contacted <code>jtstothard.github.io</code>. On the Mac, a traced restart showed one helper connection to the published host on port 443, and a relaunch with automatic checks off showed none in 613 seconds. Windows testing traced the fallback to the older file against a local test site; on a Mac, the fallback and DNS lookup count have not yet been traced. The Windows installer can download Microsoft's WebView2 component if your PC lacks it. See <a href="privacy-and-safety.html#network">the installed checks and platform details</a>.</p>
+<p>The app ships with version list format 3, serial 12 (adding 27.2.0 on both platforms, keeping the 27.1.1 live-reading parity fields, and marking 0.3.1 as newest). Automated tests check the exact request bytes. Earlier installed test builds on Windows and a Mac (26 November 2026) asked for format 2 and found serial 4 current; the same check on the serial 12 release packages is still to do. On Windows, the helper was the only process that looked up or contacted <code>jtstothard.github.io</code>. On the Mac, a traced restart showed one helper connection to the published host on port 443, and a relaunch with automatic checks off showed none in 613 seconds. Windows testing traced the fallback to the older file against a local test site; on a Mac, the fallback and DNS lookup count have not yet been traced. The Windows installer can download Microsoft's WebView2 component if your PC lacks it. See <a href="privacy-and-safety.html#network">the installed checks and platform details</a>.</p>
 <h2 id="two-ways-to-read-your-career">Two ways to read your career</h2>
 <p>The app asks you to pick.</p>
 <ul>
@@ -73,12 +73,16 @@
 </ul></li>
 </ul>
 <h2 id="supported-game-version">Supported game version</h2>
-<p><strong>Football Manager 27, versions 27.1.0 and 27.1.1</strong> (the game's own build strings are 27.1.0+2505117 and 27.1.1+2511875; Steam builds 26620374 and 26797085).</p>
+<p><strong>Football Manager 27, versions 27.1.0, 27.1.1 and 27.2.0</strong> (the game's own build strings are 27.1.0+2505117, 27.1.1+2511875 and 27.2.0+2531741; Steam builds 26620374, 26797085 and 27154886).</p>
 <ul>
-<li>Save files written by either version on a Mac or on Windows are read with no extra step.</li>
+<li>Save files written by any of these versions on a Mac or on Windows are read with no extra step.</li>
 <li>Reading the running game is checked against the Steam copy of each version, on each system.</li>
 <li>On any other version, the app refuses to read. It says which version it found and which it supports, and changes nothing. The readings and kept reports you already have stay open and usable. Support for a new version comes only after it has been checked against a real save on both systems; the app can pick it up from a small signed file, with no reinstall. There is no promise about how fast.</li>
 <li>League names after a game update: a save written by 27.1.0 still gets its league and nation names from an installation that has since updated to 27.1.1, because the app checks the game's names file itself and not the game's version. This was checked on a Mac whose Steam copy had updated, and the file was measured as the same on Windows.</li>
+<li>27.2.0 changed the game's names file. From 0.3.1 the app reads the new file, so saves read on a computer with 27.2.0 installed get the game's own league and nation names, whichever version wrote them. Earlier versions of the app show worked-out labels there instead.</li>
+<li>Version 27.2.0 has been checked on the patched game on both Windows and a Mac, for saves, the running game and your club's budgets. The same checks on the release packages themselves are still to do.</li>
+<li><strong>Read this screen in Football Manager</strong> works on 27.2.0 from 0.3.1, on Windows and on a Mac. It was checked against the running game on both systems, and in an installed test build on each. Earlier versions refuse it on 27.2.0.</li>
+<li>Importing a tactic or a shortlist exported from 27.2.0 works: one of each, exported on a Mac, was brought into an installed test build on Windows. The same on a Mac is <strong>not yet tested</strong>.</li>
 <li>Version 27.1.1 has been checked on the patched game on both Windows and a Mac, and earlier installed test builds read it live and from saves. The same checks on the release packages themselves are still to do.</li>
 <li>Save files from the Epic and Game Pass copies of the game are expected to read, and the app looks for those installations to get league names, but neither has been tried. That is not yet proven.</li>
 </ul>
@@ -117,14 +121,14 @@
 <p>Each file's SHA-256 checksum is in the table above. Work it out on your computer and compare. Every character must match.</p>
 <div class="os-section" data-for-os="mac">
 <p><strong>Mac.</strong> Open Terminal (in Applications → Utilities) and run:</p>
-<pre tabindex="0"><code data-lang="sh">shasum -a 256 ~/Downloads/Scorebook-0.3.0-macos-arm64.dmg</code></pre>
+<pre tabindex="0"><code data-lang="sh">shasum -a 256 ~/Downloads/Scorebook-0.3.1-macos-arm64.dmg</code></pre>
 </div>
 <div class="os-section" data-for-os="win">
 <p><strong>Windows.</strong> Open PowerShell and run:</p>
-<pre tabindex="0"><code data-lang="powershell">Get-FileHash -Algorithm SHA256 &quot;$env:USERPROFILE\Downloads\Scorebook_0.3.0_x64-setup.exe&quot;</code></pre>
+<pre tabindex="0"><code data-lang="powershell">Get-FileHash -Algorithm SHA256 &quot;$env:USERPROFILE\Downloads\Scorebook_0.3.1_x64-setup.exe&quot;</code></pre>
 </div>
 <p>Or, in Command Prompt:</p>
-<pre tabindex="0"><code data-lang="bat">certutil -hashfile &quot;%USERPROFILE%\Downloads\Scorebook_0.3.0_x64-setup.exe&quot; SHA256</code></pre>
+<pre tabindex="0"><code data-lang="bat">certutil -hashfile &quot;%USERPROFILE%\Downloads\Scorebook_0.3.1_x64-setup.exe&quot; SHA256</code></pre>
 <p>PowerShell prints the checksum in capital letters. That is the same value.</p>
 <p>If your browser saved the file somewhere else, use that path instead. A checksum shows the file is the one listed here and was not damaged on the way. It does not show who made it, and a checksum on the same page as the download cannot protect you against someone who can change this page.</p>
 <h2 id="system-requirements">System requirements</h2>
@@ -140,9 +144,9 @@
 <tr><td>Memory once the board is showing</td><td data-for-os="mac">about 0.3 GB with one 30,000-player reading open</td><td data-for-os="win">about 0.6 GB after the same two saves</td></tr>
 <tr><td>Time to read a save</td><td data-for-os="mac">8 to 11 seconds to a named player in earlier Mac test builds.</td><td data-for-os="win">About 11 seconds to a named player in Windows testing with the core process on.</td></tr>
 </tbody></table></div>
-<p>The game: Football Manager 27, version 27.1.0 or 27.1.1, from Steam. To read the running game on a Mac, Steam must be open and signed in. Once it is installed the app is designed to work with no internet connection; full offline use of the installed apps has not yet been tested.</p>
+<p>The game: Football Manager 27, version 27.1.0, 27.1.1 or 27.2.0, from Steam. To read the running game on a Mac, Steam must be open and signed in. Once it is installed the app is designed to work with no internet connection; full offline use of the installed apps has not yet been tested.</p>
 <h2 id="what-is-not-yet-proven">What is not yet proven</h2>
-<p>These gaps remain open at v0.3.0.</p>
+<p>These gaps remain open at v0.3.1.</p>
 <ul>
 <li data-for-os="mac">On a Mac, the fallback to the older version file and the number of name lookups have not been traced. The request for the current file was traced on both systems.</li>
 <li>In-app updates (<strong>Download and install</strong> in Settings) have several items <strong>not yet proven</strong>: whether these unsigned release builds reopen without a new Gatekeeper or SmartScreen warning, the Windows update on a release build (it ran for the current user with no prompt on a Windows test build), a network trace of the download, and whether VoiceOver can read the Mac window between the install and <strong>Restart to finish</strong>. You can still update from this page instead.</li>
@@ -154,14 +158,15 @@
 <li>How SmartScreen and Smart App Control treat the published installer.</li>
 <li>Steam's overlay, playtime and Cloud sync when the app starts the game on a Mac, and online play with the helper loaded.</li>
 <li>The Epic and Game Pass copies of the game, Windows 10, and macOS versions before 26.</li>
+<li>On 27.2.0, importing a tactic or shortlist in the installed app on a Mac.</li>
 </ul>
 <p><a href="privacy-and-safety.html">Privacy and safety in full</a> · <a href="removing-scorebook.html">Removing Scorebook</a> · <a href="how-it-works.html">How the model works</a></p>
-<p>Scorebook v0.3.0 is free for personal, non-commercial use. Other uses need a separate licence. All rights reserved. See <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">the licence in full</a>. It may not be copied, shared or changed, and comes with no warranty. The source code is private and is not published.</p>
+<p>Scorebook v0.3.1 is free for personal, non-commercial use. Other uses need a separate licence. All rights reserved. See <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">the licence in full</a>. It may not be copied, shared or changed, and comes with no warranty. The source code is private and is not published.</p>
 </article>
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.3.0 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>Scorebook v0.3.1 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
 <p>This site sets no cookies and loads nothing from another host. The app's usage and problem reports are your choice: see <a href="privacy-and-safety.html#usage-and-problem-reports">Privacy and safety</a>. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
