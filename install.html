@@ -43,7 +43,7 @@
 <p>Before you download, three things to know:</p>
 <ol>
 <li><strong>The app is unsigned, so your computer will warn you the first time you open it.</strong> It carries no Apple Developer ID and no Windows code-signing certificate, and neither Apple nor Microsoft has checked it. Nothing on this page promises that a later release will be signed. The warnings are quoted below, word for word, so you know what you will see. If you would rather not go past a warning like that, stopping there is a reasonable choice.</li>
-<li><strong>It reads your career and changes nothing in it.</strong> It never decodes, stores or shows current ability, potential or attributes.</li>
+<li><strong>It reads your career and changes nothing in it.</strong> It never decodes, stores or shows current ability, potential, attributes or personality.</li>
 <li><strong>It is an independent project.</strong> It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights. Nobody at Sports Interactive or SEGA has approved it.</li>
 </ol>
 <h2 id="download">Download</h2>
@@ -79,7 +79,7 @@
 <li><strong>Read the running game,</strong> without saving.
 <ul>
 <li>On Windows, load your career in the game and press read.</li>
-<li data-for-os="mac">On a Mac, macOS does not let an ordinary app read another app's memory unless the target allows it, and the Steam build of Football Manager 27 doesn't, so the app starts Football Manager for you with a small read-only helper loaded into it, and asks you first. Steam must be open and signed in. The helper stops when the game quits, and nothing in your Steam installation is changed. If you would rather not have anything loaded into the game, use a save file for the fuller reading. Whether Steam's overlay, playtime and Cloud sync behave exactly as they do when you press Play in Steam is <strong>not yet proven</strong>. Online play with the helper loaded has not been tested.</li>
+<li data-for-os="mac">On a Mac, macOS does not let an ordinary app read another app's memory unless the target allows it, and the Steam build of Football Manager 27 doesn't, so the app starts Football Manager for you with a small read-only helper loaded into it, and asks you first. Steam must be open and signed in. The helper stops when the game quits, and nothing in your Steam installation is changed. If you would rather not have anything loaded into the game, use a save file for the fuller reading. In the run checked on a real Mac, the Steam overlay did not open when the game was started that way; playtime was recorded and the exit Cloud sync ran. Whether Cloud saves transfer as they do when you press Play in Steam is <strong>not yet proven</strong>. Online play with the helper loaded has not been tested.</li>
 </ul></li>
 </ul>
 <h2 id="supported-game-version">Supported game version</h2>
@@ -118,6 +118,7 @@
 </div><div class="os-section" data-for-os="win">
 <h2 id="first-launch-on-windows">First launch on Windows</h2>
 <p>The installer is unsigned: it carries no Windows code-signing certificate. Windows may warn you. Which warning you see depends on how the file arrived and on your Windows settings.</p>
+<p>Your browser may also warn that the file isn't commonly downloaded, because it's new and unsigned. Choose <strong>Keep</strong> (in Edge: <strong>…</strong> → <strong>Keep</strong> → <strong>Keep anyway</strong>), then check its SHA-256 against the <a href="#check-your-download">list below</a> before you run it.</p>
 <p><strong>The &quot;Open File - Security Warning&quot; prompt.</strong> This is what Windows 11 showed for the real installer marked as downloaded from the internet:</p>
 <blockquote><p><strong>Open File - Security Warning</strong></p>
 <p>The publisher could not be verified. Are you sure that you want to run this software?</p></blockquote>
@@ -170,7 +171,7 @@
 <li>Where the first player sits at 200% zoom on the release installers. Windows testing confirmed the zoom shortcuts and sideways reflow at 400%.</li>
 <li>Narrator on Windows, and the full VoiceOver script on the Mac.</li>
 <li>How Smart App Control treats the published installer, and what a browser's own download check shows for it.</li>
-<li>Steam's overlay, playtime and Cloud sync when the app starts the game on a Mac, and online play with the helper loaded.</li>
+<li>Whether Steam Cloud saves transfer as usual when the app starts the game on a Mac (the Steam overlay does not open that way), and online play with the helper loaded.</li>
 <li>The Epic and Game Pass copies of the game, Windows 10, and macOS versions before 26.</li>
 <li>On 27.2.0, importing a tactic or shortlist in the installed app on a Mac.</li>
 </ul>
