@@ -14,7 +14,7 @@ body:
     attributes:
       label: Scorebook version and commit
       description: Copy from the About box in Scorebook.
-      placeholder: "0.1.0 / abc1234"
+      placeholder: "0.3.1 / 050b4779df20"
     validations:
       required: true
 
@@ -41,7 +41,7 @@ body:
     attributes:
       label: FM27 build and store
       description: Exact build number shown in FM27 and where you bought it.
-      placeholder: "27.1.1 Steam"
+      placeholder: "27.2.0 Steam"
     validations:
       required: true
 
