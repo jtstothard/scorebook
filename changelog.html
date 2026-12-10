@@ -7,6 +7,16 @@
 <meta name="referrer" content="no-referrer">
 <title>Changelog · Scorebook</title>
 <meta name="description" content="Changelog: Scorebook, a scouting app for Football Manager 27.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scorebook">
+<meta property="og:title" content="Changelog · Scorebook">
+<meta property="og:description" content="Changelog: Scorebook, a scouting app for Football Manager 27.">
+<meta property="og:url" content="https://getscorebook.app/changelog.html">
+<meta property="og:image" content="https://getscorebook.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scorebook's Table view: a central midfielder board ranked by standing across five divisions, beside the division ladder.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-128.png">
@@ -30,7 +40,7 @@
 <nav class="contents" aria-label="On this page"><h2 class="contents-title">On this page</h2><ol><li><a href="#031---2026-12-10">[0.3.1] - 2026-12-10</a></li><li><a href="#030---2026-12-08">[0.3.0] - 2026-12-08</a></li><li><a href="#020---2026-12-06">[0.2.0] - 2026-12-06</a></li><li><a href="#012---2026-12-05">[0.1.2] - 2026-12-05</a></li><li><a href="#011---2026-12-05">[0.1.1] - 2026-12-05</a></li><li><a href="#010---2026-12-02">[0.1.0] - 2026-12-02</a></li></ol></nav>
 <p>Notable changes to the app, for the people who use it. Dates are real-world dates. The format follows <a href="https://keepachangelog.com">Keep a Changelog</a>, and the app will follow semantic versioning from its first public release.</p>
 <h2 id="031---2026-12-10">[0.3.1] - 2026-12-10</h2>
-<p>Reads Football Manager 27.2.0, the game update of 9 December 2026, and fixes six interface faults. On 27.2.0 the app reads saves and the running game, with your club's budgets, on Windows and Apple Silicon Macs, takes league and nation names from the installed game again, and can <strong>Read this screen in Football Manager</strong>. If you already have 0.2.0 or 0.3.0, open <strong>Settings → Game &amp; updates</strong> and press <strong>Download and install</strong>. On 0.1.0 to 0.1.2, install 0.3.1 by hand once over your existing copy.</p>
+<p>Reads Football Manager 27.2.0, the game update of 9 December 2026, and fixes six interface faults. On 27.2.0 the app reads saves and the running game, with your club's budgets, on Windows and Apple Silicon Macs, takes league and nation names from the installed game again, and can <strong>Read this screen in Football Manager</strong>. If you already have 0.2.0 or 0.3.0, open <strong>Settings → Game &amp; updates</strong> and press <strong>Download and install</strong> (if no update is offered yet, press <strong>Look now</strong> first). On 0.1.0 to 0.1.2, install 0.3.1 by hand once over your existing copy. </p>
 <h3 id="added">Added</h3>
 <ul>
 <li><strong>Football Manager 27.2.0.</strong> Saves written by 27.2.0 on Windows or a Mac, and the running 27.2.0 game on either system, are read the same way as 27.1.1, including your club's transfer and wage budgets, loan status and parent club, and the other live-reading fields 27.1.1 has. Each was checked against the patched game on both systems. Earlier copies read 27.2.0 as well once they pick up the new signed version file (checked with an installed 0.3.0 on Windows; not yet on a Mac), but with worked-out league names. Only 0.3.1 gets league and nation names from the installed game on 27.2.0 (next item). Importing a tactic or a shortlist exported from 27.2.0 works: one of each, exported on a Mac, was brought into an installed test build on Windows; Mac installed imports are <strong>not yet tested</strong>. </li>
@@ -40,7 +50,8 @@
 <li><strong>League and nation names on a 27.2.0 installation.</strong> 27.2.0 changed the layout of the game's names file. Earlier versions of the app could not open it, so every save read on a PC or Mac with 27.2.0 installed, 27.1.x saves included, showed worked-out labels in place of the game's own league and nation names. 0.3.1 reads the new file. Live readings were never affected: they take names from the running game. </li>
 <li><strong>Read this screen in Football Manager on 27.2.0.</strong> 27.2.0 changed the game's interface code, so earlier versions refuse the request with &quot;this Football Manager build has not been checked for screen reading&quot;. 0.3.1 knows 27.2.0's layout on Windows and on a Mac, and reads only when both of the game's files match the build it was measured on. It was checked against the running game on both systems, and in an installed test build on each. </li>
 <li><strong>Squad health is set against your first team's division.</strong> On a club with many youth players, Squad health could be measured against a youth league because the youth players outnumbered the first team. It now uses the division the career records for your club, and otherwise the one where your players have played the most minutes. </li>
-<li><strong>The report's figure between the posts.</strong> Labels no longer run into the other post's band or under the dashed line, and a kept label with no room above its mark goes below it. On <strong>Then and now</strong>, the row for the day a report was kept now shows that report's own figures (for example &quot;1st of 64&quot;), and a line says when another reading's row is counted among a different group of players. </li>
+<li><strong>The report's figure between the posts.</strong> Labels no longer run into the other post's band or under the dashed line, and a kept label with no room above its mark goes below it. </li>
+<li><strong>A kept report's own figures.</strong> On a kept report, the rows for the day it was kept now show that report's own figures (for example &quot;1st of 64&quot;), and a line says when another reading's row is counted among a different group of players. </li>
 <li><strong>The AI chat closes when you click away.</strong> A click outside the chat, or Escape, closes it, and opening Keys or Settings puts it away. While a request is still running it stays open, so you can see what became of the request. </li>
 <li><strong>Compare with a player who is not in the reading.</strong> A Compare link naming a player the current reading does not hold no longer ends on a &quot;Problem:&quot; page. The others are compared, a line says that player is not in this reading, and <strong>Add a player</strong> stays in view. </li>
 <li><strong>Layout at high zoom and in small windows.</strong> On the board in a short window, <strong>Order</strong> and <strong>Export</strong> sit above the players instead of below every row. Dialogs that scroll show that more is below. The ladder rail no longer makes a 900-pixel-high window scroll by one pixel. On the overview, each band's positions read left to right (for example DL, DC, DC, DR). In Squad health, <strong>Replace</strong> stands apart from the contract date. </li>
