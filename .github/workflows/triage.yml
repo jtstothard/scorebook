@@ -15,7 +15,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const QUALIFIED_FM27_BUILDS = ['27.1.0', '27.1.1'];
+            const QUALIFIED_FM27_BUILDS = ['27.1.0', '27.1.1', '27.2.0'];
             const issue = context.payload.issue;
             const body = issue.body || '';
 
@@ -49,7 +49,7 @@ jobs:
               comments.push(
                 `Scorebook refuses unrecognised FM27 builds until they are checked and added to the signed version list.\n\n` +
                 `Qualified builds right now: ${QUALIFIED_FM27_BUILDS.map((b) => '`' + b + '`').join(', ')} (Steam). ` +
-                `You reported \`${buildMatch[1]}\`. if a new FM27 patch just landed, watch \`#announcements\` in Discord (https://discord.gg/z4sQn9rGYM) for the version-list update.`
+                `You reported \`${buildMatch[1]}\`. If a new FM27 patch just landed, watch \`#announcements\` in Discord (https://discord.gg/z4sQn9rGYM) for the version-list update.`
               );
             }
 
@@ -59,7 +59,7 @@ jobs:
             if (isBug && (!version || /^(unknown|n\/?a|none|latest|\?|-)$/i.test(version))) {
               labels.add('needs-info');
               comments.push(
-                `Could you reply with the exact Scorebook version and commit from the About box (for example \`0.1.0 / abc1234\`)? That makes it much faster to track down.`
+                `Could you reply with the exact Scorebook version and commit from the About box (for example \`0.3.1 / 050b4779df20\`)? That makes it much faster to track down.`
               );
             }
 

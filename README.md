@@ -12,7 +12,7 @@ Get the installer for macOS (Apple Silicon) or Windows (64-bit Intel or AMD) fro
 
 The installers are not code-signed. Your computer may warn you the first time you open them.
 
-Once, during an in-app update on Windows 11, Microsoft Defender flagged `scorebook.exe` (`Trojan:Win32/Bearfoos.A!ml`, a machine-learning verdict); a fresh install and a scan found nothing, and it has been reported to Microsoft as a false positive; Microsoft's review is pending. The [install guide](https://getscorebook.app/install.html) has the steps and the details.
+Once, during an in-app update on Windows 11, Microsoft Defender flagged `scorebook.exe` (`Trojan:Win32/Bearfoos.A!ml`, a machine-learning verdict). A fresh install and a scan found nothing, and it has been reported to Microsoft as a false positive; Microsoft's review is pending. The [install guide](https://getscorebook.app/install.html) has the steps and the details.
 
 - **macOS (Apple Silicon).** Open the disk image, drag Scorebook to Applications, and open it from there. If macOS blocks it, choose **Done**, then go to **System Settings → Privacy & Security** and choose **Open Anyway** for Scorebook. In the confirmation dialog, choose **Open Anyway** again, then authenticate with an administrator’s Touch ID or password.
 - **Windows.** Open the installer. If **Open File - Security Warning** appears, choose **Run** to continue. If SmartScreen shows **Windows protected your PC**, choose **More info**, then **Run anyway** if offered. Once installed, open Scorebook from the Start menu.
