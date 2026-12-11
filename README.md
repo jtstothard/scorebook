@@ -1,6 +1,6 @@
 # Scorebook
 
-Scorebook finds players worth scouting from your own Football Manager 27 career. It reads a save or the running game and compares each player's season with their peers. You can see each step under **How it scores**.
+Scorebook finds players worth scouting from your own Football Manager 27 career, on Windows and Apple Silicon Macs. It reads a save or the running game, ranks each player against the others at their position in their own division, and places every division on one ladder. Shortlist a player and it keeps a dated report, so a later reading can show what happened since. You can see each step under **How it scores**.
 
 It never decodes, stores or shows current ability (CA), potential ability (PA), attributes or personality, and never writes to the game or your save.
 
