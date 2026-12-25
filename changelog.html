@@ -37,8 +37,41 @@
 <article class="doc">
 <h1 id="changelog">Changelog</h1>
 <div class="os-switcher" data-os-switcher hidden role="group" aria-label="Operating system"><span class="os-switcher-label">Showing instructions for</span><div class="os-switcher-pills"><button type="button" data-os-pick="mac" aria-pressed="false">Mac</button><button type="button" data-os-pick="win" aria-pressed="false">Windows</button><button type="button" data-os-pick="all" aria-pressed="true">Both</button></div></div>
-<nav class="contents" aria-label="On this page"><h2 class="contents-title">On this page</h2><ol><li><a href="#038---2026-12-17">[0.3.8] - 2026-12-17</a></li><li><a href="#037---2026-12-16">[0.3.7] - 2026-12-16</a></li><li><a href="#036---2026-12-16">[0.3.6] - 2026-12-16</a></li><li><a href="#035---2026-12-14">[0.3.5] - 2026-12-14</a></li><li><a href="#034---2026-12-14">[0.3.4] - 2026-12-14</a></li><li><a href="#033---2026-12-14">[0.3.3] - 2026-12-14</a></li><li><a href="#032---2026-12-13">[0.3.2] - 2026-12-13</a></li><li><a href="#031---2026-12-10">[0.3.1] - 2026-12-10</a></li><li><a href="#030---2026-12-08">[0.3.0] - 2026-12-08</a></li><li><a href="#020---2026-12-06">[0.2.0] - 2026-12-06</a></li><li><a href="#012---2026-12-05">[0.1.2] - 2026-12-05</a></li><li><a href="#011---2026-12-05">[0.1.1] - 2026-12-05</a></li><li><a href="#010---2026-12-02">[0.1.0] - 2026-12-02</a></li></ol></nav>
+<nav class="contents" aria-label="On this page"><h2 class="contents-title">On this page</h2><ol><li><a href="#039---2026-12-26">[0.3.9] - 2026-12-26</a></li><li><a href="#038---2026-12-17">[0.3.8] - 2026-12-17</a></li><li><a href="#037---2026-12-16">[0.3.7] - 2026-12-16</a></li><li><a href="#036---2026-12-16">[0.3.6] - 2026-12-16</a></li><li><a href="#035---2026-12-14">[0.3.5] - 2026-12-14</a></li><li><a href="#034---2026-12-14">[0.3.4] - 2026-12-14</a></li><li><a href="#033---2026-12-14">[0.3.3] - 2026-12-14</a></li><li><a href="#032---2026-12-13">[0.3.2] - 2026-12-13</a></li><li><a href="#031---2026-12-10">[0.3.1] - 2026-12-10</a></li><li><a href="#030---2026-12-08">[0.3.0] - 2026-12-08</a></li><li><a href="#020---2026-12-06">[0.2.0] - 2026-12-06</a></li><li><a href="#012---2026-12-05">[0.1.2] - 2026-12-05</a></li><li><a href="#011---2026-12-05">[0.1.1] - 2026-12-05</a></li><li><a href="#010---2026-12-02">[0.1.0] - 2026-12-02</a></li></ol></nav>
 <p>Notable changes to the app, for the people who use it. Dates are real-world dates. The format follows <a href="https://keepachangelog.com">Keep a Changelog</a>. Version numbers follow semantic versioning.</p>
+<h2 id="039---2026-12-26">[0.3.9] - 2026-12-26</h2>
+<h3 id="a-career-book-that-would-not-open">A career book that would not open</h3>
+<p>If your careers hold a lot of readings and lists, one more change could fill your career book past its limit. The next time you started Scorebook, the book would not open. Your careers were still there.</p>
+<p>0.3.9 opens a book like that with everything in it, and no change can lock a book any more. The book will still be full, so delete a reading or a list you no longer need before you add anything. Until you've made room, 0.3.8 and earlier can't open it.</p>
+<p>If Scorebook 0.3.8 or earlier says it could not open its data, you can't update from inside the app. Download 0.3.9 and install it over your copy. Your careers stay where they are. That message has other causes too, so 0.3.9 may not open every book that shows it.</p>
+<p>When there's no room for a new reading, Scorebook now tells you to delete readings you no longer need, and you can do that straight away.</p>
+<h3 id="other-ways-to-lose-access-to-your-careers">Other ways to lose access to your careers</h3>
+<ul>
+<li>If your computer ran out of memory while Scorebook was opening your career book, it could mistake a good career for a damaged one and leave it out for good. Scorebook now stops, changes nothing and lets you try again.</li>
+<li>Restoring a damaged copy could stop every career in the book from opening, including careers that weren't in the copy. Scorebook now repairs what it can and names the reading it repaired. It refuses a copy, before it changes anything, only if a career in it still wouldn't open. If your book is already in this state, 0.3.9 opens it with all your careers.</li>
+<li>If you had moved your career book and its folder or drive wasn't there, Scorebook opened the book in your Documents folder instead, without telling you. It now names the folder it can't find and lets you look again once it's back. You can also use the default folder until you close Scorebook. If the folder is there but its files haven't downloaded yet, Scorebook says so and no longer starts an empty book in it. If the book's main file is really gone, you can start a new book there, and Scorebook keeps every old file in a folder next to it.</li>
+<li>Damage to one small file could stop the whole career book from opening. Scorebook now opens it and repairs that file. Anything else it can't read is kept in the career book's folder, and deleting a reading no longer removes it.</li>
+<li>If one career can't be opened, you can still use the others, and Readings lets you delete any career in the list. If only an earlier reading can't be opened, Scorebook shows your latest one and says which reading failed.</li>
+<li>If your drive filled up while Scorebook saved a change, it could refuse every later change until you restarted. You can now try again once there's room, or open the book to look without changing anything.</li>
+</ul>
+<p>One kind of damage still hides a career in 0.3.9: damage to the entry that starts it. Scorebook tells you that part of the book couldn't be read and keeps the career's data in the career book's folder. Restore it from a copy if you have one. Don't delete that folder. A later version may be able to bring the career back.</p>
+<h3 id="backups-of-large-careers">Backups of large careers</h3>
+<p>You can now save and restore copies of careers with a lot of readings or hundreds of kept reports. Earlier versions refused to make them, and could also refuse to replace such a career from a copy.</p>
+<p>A copy this large can't be restored in 0.3.8 or earlier. That includes the safety copy Scorebook saves for you before it replaces a career.</p>
+<p>There are still limits. A copy has room for about 3,100 kept reports, or about 2,400 if your career book is full. A career with more than that can't be copied yet. Restoring the largest copy we tested used about 2 GB of memory and took three to six minutes on a Mac. We measured that before a last change, which lowers the memory a restore needs. The same change makes saving a very large career use about 32 MB more. We haven't tried a copy this large on a computer with 8 GB of memory.</p>
+<h3 id="clearer-messages">Clearer messages</h3>
+<ul>
+<li>After you replaced a career from a copy, Scorebook could say that nothing had been added. The replacement had worked, and it now says so.</li>
+<li>If your computer runs out of memory while Scorebook checks a copy, it no longer says the copy is damaged.</li>
+<li>If you change a setting or a name while a reading is being saved, and there's no room to keep the change, Scorebook now tells you.</li>
+</ul>
+<h3 id="checksums">Checksums</h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
+<thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td>Scorebook-0.3.9-macos-arm64.dmg</td><td><code>6ccba19aec0227b281a6d430968fa6870594e06727e41c51394a3db0266d18c6</code></td></tr>
+<tr><td>Scorebook_0.3.9_x64-setup.exe</td><td><code>4e71e44160f4b418bbab30127c3cddd71268d5194d705bf5d797675bba87f361</code></td></tr>
+</tbody></table></div>
 <h2 id="038---2026-12-17">[0.3.8] - 2026-12-17</h2>
 <h3 id="choosing-a-save-again">Choosing a save again</h3>
 <p>If the list of saves refreshed after you chose a file, trying again could leave you stuck. The app now asks you to choose from the current list. If you started from <strong>Read again</strong>, the list stays filtered to that career.</p>
@@ -54,7 +87,7 @@
 <p><strong>Read this screen in Football Manager</strong> now works with FM27 27.2.1 on Windows and Apple Silicon Macs.</p>
 <p>Open a player list in Football Manager, then go to <strong>Shortlist</strong> in Scorebook and choose <strong>Read this screen in Football Manager</strong>. On a Mac, start Football Manager from Scorebook first.</p>
 <p>If you already installed the memory update, you can read saves and the running game. Install 0.3.6 to read the list on screen. </p>
-<h3 id="checksums">Checksums</h3>
+<h3 id="checksums-1">Checksums</h3>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
 <tbody>
@@ -66,7 +99,7 @@
 <p>Scorebook could reject a valid FM27 save with more than one manager before you had a chance to choose your club. This update fixes that problem.</p>
 <p>If you were stuck, choose <strong>Read the save file</strong> and open the same save again. You can pick your manager or choose your scouting club yourself.</p>
 <p>This fix applies to save files. Reading the running game while hosting uses a separate reader. </p>
-<h3 id="checksums-1">Checksums</h3>
+<h3 id="checksums-2">Checksums</h3>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
 <tbody>
@@ -77,7 +110,7 @@
 <h3 id="fixed-2">Fixed</h3>
 <p>If you closed Scorebook as soon as your career opened, it could forget where your save was. Next time, <strong>Read the save again</strong> could say the file was missing even though you hadn’t moved it. That’s fixed in 0.3.4.</p>
 <p>If this has already happened to you, choose the same save once more. Your career book is still there. </p>
-<h3 id="checksums-2">Checksums</h3>
+<h3 id="checksums-3">Checksums</h3>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
 <tbody>
@@ -102,7 +135,7 @@
 <li>If a reading or kept report is missing, a full backup stops and offers a separate recovery copy. Keep your last good backup. Recovery copies contain real names. </li>
 <li>Previous and Next now work past the first 1,000 kept players. A missing report no longer makes a successful shortlist rename look like it failed. </li>
 </ul>
-<h3 id="checksums-3">Checksums</h3>
+<h3 id="checksums-4">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -126,7 +159,7 @@
 <li>Scrolling a long table and then selecting a cell no longer makes rows animate a second time. </li>
 <li>Checking a save with many small sections takes less work in the fallback reader. </li>
 </ul>
-<h3 id="checksums-4">Checksums</h3>
+<h3 id="checksums-5">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -151,7 +184,7 @@
 <li><strong>Compare with a player who is not in the reading.</strong> A Compare link naming a player the current reading does not hold no longer ends on a &quot;Problem:&quot; page. The others are compared, a line says that player is not in this reading, and <strong>Add a player</strong> stays in view. </li>
 <li><strong>Layout at high zoom and in small windows.</strong> On the board in a short window, <strong>Order</strong> and <strong>Export</strong> sit above the players instead of below every row. Dialogs that scroll show that more is below. The ladder rail no longer makes a 900-pixel-high window scroll by one pixel. On the overview, each band's positions read left to right (for example DL, DC, DC, DR). In Squad health, <strong>Replace</strong> stands apart from the contract date. </li>
 </ul>
-<h3 id="checksums-5">Checksums</h3>
+<h3 id="checksums-6">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -184,7 +217,7 @@
 <li><strong>Top bar reading date at 200% zoom with Present mode on.</strong> The bar brings back Settings and the app name only once the full reading date fits beside them, so the date is not cut short. Checked in the browser walk on macOS; Windows font sizes and other languages are <strong>not yet proven</strong>. </li>
 <li><strong>Pressing Look now twice in a row</strong> while a version-file look is already open now reports that it looked a moment ago instead of starting a second look. </li>
 </ul>
-<h3 id="checksums-6">Checksums</h3>
+<h3 id="checksums-7">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -208,7 +241,7 @@
 <p>Where 1 July is dropped, a few joins can still be wrong. A live reading taken between the real season start and the first of that month can carry a row from up to 43 days before the start (0.1.2 can too). If the season starts later than in the years the book saw, such a row joins the rest of that season, where 0.1.2 would have refused it. If it starts earlier, the app refuses joins in the 14 days before each cut-off, so a start up to 14 days early can't pull last season back in; anything earlier is caught only if the standings halve. And if the standings halve for some other reason in the same month two years running, the app can mistake it for a season start, leaving the real one unguarded so that last season's minutes join this season's. That is <strong>not yet proven to happen</strong>.</p>
 <p>What stays as in 0.1.2: in the first season the book reads a calendar-year league, mid-season moves across 1 July still show only the new club's minutes, and a league whose season start is seen between 1 April and 30 September never gets the join back. <strong>Not yet proven:</strong> that any of this changes a standing in such a league's book. No career in a league that plays within one calendar year has been read live. </p></li>
 </ul>
-<h3 id="checksums-7">Checksums</h3>
+<h3 id="checksums-8">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -221,7 +254,7 @@
 <ul>
 <li><strong>A live reading after the summer could add a player's minutes from last season, at another club, to this season's.</strong> A read of the running game sees only the minutes a player has for their current club, so when a player moved club within a season, the app made the season up from an earlier reading taken before the move. After a summer move it did the same with a reading from before the summer, so the board and the player's report could show last season's minutes as this season's. It no longer adds a reading from before 1 July, or from before the month the app saw the division's season start again, to a reading after it. A move within a season is made up as before. In a league whose season runs inside one calendar year, a move read across 1 July is now shown with the new club's minutes only. How many standings this changes in a career book that already has such readings is <strong>not yet proven</strong>; nothing stored changes, and a career shows the corrected figures when it is opened. </li>
 </ul>
-<h3 id="checksums-8">Checksums</h3>
+<h3 id="checksums-9">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -257,7 +290,7 @@
 <li><p><strong>Desktop security hardening.</strong> Bounded helper reply reading and call queues, tightened external URL scheme checks (<code>http</code>, <code>https</code>, <code>mailto</code>), enforced upfront size limits on Node save/shortlist/tactic reads, and hardened update-state recovery and version-list format/signature checks. </p></li>
 <li><p><strong>Layout polish and tabbed Settings.</strong> Cleaned up spacing, controls and notices across pages, and grouped Settings into focused sections (<strong>AI</strong>, <strong>Display &amp; keys</strong>, <strong>Game &amp; updates</strong>, and <strong>Data &amp; about</strong>). </p></li>
 </ul>
-<h3 id="checksums-9">Checksums</h3>
+<h3 id="checksums-10">Checksums</h3>
 <p>Check your download against the line for its file. The <a href="install.html">download page</a> says how.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -305,7 +338,7 @@
 <li>Windows testing confirmed keyboard zoom and sideways reflow at 400%. Where the first player sits at 200% on the release installers has not yet been tested. </li>
 <li>The scoring method was tested on one career and one game version.</li>
 </ul>
-<h3 id="checksums-10">Checksums</h3>
+<h3 id="checksums-11">Checksums</h3>
 <p>These checksums identify the v0.1.0 installers built from <code>d58d43ad</code>, the build the About box names.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table: Checksums"><table>
 <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
@@ -318,7 +351,7 @@
 </main>
 <footer class="site-footer">
 <p>Scorebook is an independent project. It is not affiliated with, endorsed by or sponsored by Sports Interactive, SEGA, Jamestown Analytics, Brighton &amp; Hove Albion, Union SG or Football Insights.</p>
-<p>Scorebook v0.3.8 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
+<p>Scorebook v0.3.9 is free for personal, non-commercial use. <a href="https://github.com/jtstothard/scorebook/blob/HEAD/LICENSE">The licence</a>. Copyright © 2026 Jay Stothard.</p>
 <p>This site sets no cookies and loads nothing from another host. The app's usage and problem reports are your choice: see <a href="privacy-and-safety.html#usage-and-problem-reports">Privacy and safety</a>. Typefaces: Barlow and Charis SIL (<a href="font-licences.html">SIL Open Font License</a>).</p>
 </footer>
 </body>
